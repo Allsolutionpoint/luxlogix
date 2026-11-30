@@ -1,0 +1,6 @@
+{
+  "name": "LuxLogix — All India Logistics & Transport",
+  "description": "Smart Moves. Greener Future. Pan-India freight, FTL/PTL, parcel delivery, online shipment booking, live GPS tracking, driver & partner portal.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
