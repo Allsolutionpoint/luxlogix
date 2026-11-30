@@ -173,10 +173,10 @@ function TrackOrderContent() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Search Card */}
         <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-          <p className="text-xs font-mono text-[#017A2B]">REAL-TIME ORDER TRACKING</p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#0F1F3D] mt-1">Track Your Order</h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Enter your LuxLogix Tracking ID (e.g. <span className="font-mono">LLX-2026-...</span>) to view milestone status, estimated delivery date, and verified driver GPS when active.
+          <p className="text-[12px] font-medium text-[#017A2B] tracking-[0.01em]">Real-Time Order Tracking</p>
+          <h1 className="text-[30px] sm:text-[38px] lg:text-[42px] font-bold tracking-[-0.025em] leading-[1.12] text-[#0F1F3D] mt-1.5">Track Your Order</h1>
+          <p className="text-[15px] sm:text-[16px] font-normal text-slate-600 mt-1.5 leading-[1.65]">
+            Enter your LuxLogix Tracking ID (e.g. <span className="font-semibold text-[#0F1F3D] tabular-nums">LLX-2026-...</span>) to view milestone status, estimated delivery date, and verified driver GPS when active.
           </p>
 
           <form
@@ -192,12 +192,12 @@ function TrackOrderContent() {
               value={trackingInput}
               onChange={(e) => setTrackingInput(e.target.value.toUpperCase())}
               placeholder="Enter Tracking ID (e.g. LLX-2026-A1B2C3)"
-              className="flex-1 px-4 py-3 min-h-[46px] text-sm font-mono border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
+              className="flex-1 px-4 py-3 min-h-[46px] text-[15px] font-normal tabular-nums border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
             />
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] text-sm font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors whitespace-nowrap"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <PackageSearch className="w-4 h-4" />}
               Track Shipment
@@ -205,7 +205,7 @@ function TrackOrderContent() {
           </form>
 
           {error && (
-            <div className="mt-4 flex items-start gap-2 text-xs text-red-700 bg-red-50 border border-red-200 p-3 rounded-xl">
+            <div className="mt-4 flex items-start gap-2 text-[14px] text-red-700 bg-red-50 border border-red-200 p-3 rounded-xl">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
@@ -230,50 +230,50 @@ function TrackOrderContent() {
             {/* Shipment Details Overview */}
             <div className="bg-white border border-slate-200 rounded-2xl p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 shadow-sm">
               <div>
-                <p className="text-xs text-slate-500">Tracking ID</p>
-                <p className="text-base font-bold font-mono text-[#0F1F3D] mt-1">
+                <p className="text-[12px] font-medium text-slate-500">Tracking ID</p>
+                <p className="text-[16px] font-semibold tabular-nums text-[#0F1F3D] mt-1">
                   {data.shipment.trackingId}
                 </p>
-                <p className="text-xs text-slate-500 mt-0.5">{data.shipment.shipmentType}</p>
+                <p className="text-[12px] font-medium text-slate-500 mt-0.5">{data.shipment.shipmentType}</p>
               </div>
               <div>
-                <p className="text-xs text-slate-500">Current Status</p>
+                <p className="text-[12px] font-medium text-slate-500">Current Status</p>
                 <p
-                  className={`text-base font-bold mt-1 capitalize ${
+                  className={`text-[16px] font-semibold mt-1 capitalize ${
                     data.shipment.status === 'cancelled' ? 'text-red-600' : 'text-[#017A2B]'
                   }`}
                 >
                   {data.shipment.status.replace(/_/g, ' ')}
                 </p>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-[12px] font-medium text-slate-500 mt-0.5">
                   Payment: <span className="capitalize">{data.shipment.paymentStatus.replace(/_/g, ' ')}</span>
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-500">Origin → Destination</p>
-                <p className="text-sm font-semibold text-[#0F1F3D] mt-1">
+                <p className="text-[12px] font-medium text-slate-500">Origin → Destination</p>
+                <p className="text-[15px] font-semibold text-[#0F1F3D] mt-1">
                   {data.shipment.pickupCity} → {data.shipment.deliveryCity}
                 </p>
-                <p className="text-xs font-mono text-slate-500 mt-0.5">
+                <p className="text-[12px] font-medium tabular-nums text-slate-500 mt-0.5">
                   {data.shipment.pickupPincode} → {data.shipment.deliveryPincode} ({data.shipment.distanceKm} km)
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-500">Estimated Delivery Date</p>
-                <p className="text-base font-bold font-mono text-[#0F1F3D] mt-1">
+                <p className="text-[12px] font-medium text-slate-500">Estimated Delivery Date</p>
+                <p className="text-[16px] font-semibold tabular-nums text-[#0F1F3D] mt-1">
                   {data.shipment.estimatedDeliveryDate}
                 </p>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  Pickup Date: <span className="font-mono">{data.shipment.pickupDate}</span>
+                <p className="text-[12px] font-medium text-slate-500 mt-0.5">
+                  Pickup Date: <span className="tabular-nums">{data.shipment.pickupDate}</span>
                 </p>
               </div>
               <div className="flex flex-col justify-between">
                 <div>
-                  <p className="text-xs text-slate-500">Vehicle &amp; Cargo</p>
-                  <p className="text-sm font-semibold text-[#0F1F3D] mt-1">
+                  <p className="text-[12px] font-medium text-slate-500">Vehicle &amp; Cargo</p>
+                  <p className="text-[15px] font-semibold text-[#0F1F3D] mt-1">
                     {data.shipment.vehicleCategory} · {data.shipment.weightKg} kg
                   </p>
-                  <p className="text-xs font-mono text-slate-500 mt-0.5">
+                  <p className="text-[12px] font-medium tabular-nums text-slate-500 mt-0.5">
                     {data.driver
                       ? `${data.driver.fullName} · ${data.vehicle?.registrationNumber || data.driver.vehicleRegNumber}`
                       : 'Driver dispatch pending'}
@@ -282,7 +282,7 @@ function TrackOrderContent() {
                 <button
                   type="button"
                   onClick={() => void fetchTracking(data.shipment.trackingId)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#017A2B] mt-2 hover:underline self-start"
+                  className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#017A2B] mt-2 hover:underline self-start"
                 >
                   <RefreshCw className="w-3.5 h-3.5" /> Refresh Status
                 </button>
@@ -294,8 +294,8 @@ function TrackOrderContent() {
               <div className="bg-red-50 border border-red-200 rounded-2xl p-6 flex items-start gap-3">
                 <ShieldAlert className="w-6 h-6 text-red-600 shrink-0" />
                 <div>
-                  <h2 className="text-base font-bold text-red-900">Shipment Cancelled</h2>
-                  <p className="text-xs text-red-800 mt-1">
+                  <h2 className="text-[18px] sm:text-[20px] font-semibold text-red-900">Shipment Cancelled</h2>
+                  <p className="text-[14px] font-normal text-red-800 mt-1">
                     This booking was cancelled. Need to book a fresh dispatch?{' '}
                     <Link href="/book" className="underline font-semibold">
                       Create a new booking
@@ -307,8 +307,8 @@ function TrackOrderContent() {
             ) : (
               <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-base font-bold text-[#0F1F3D]">Shipment Tracking Timeline</h2>
-                  <span className="text-xs font-mono text-slate-500">
+                  <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Shipment Tracking Timeline</h2>
+                  <span className="text-[12px] font-medium tabular-nums text-slate-500">
                     Stage {Math.max(1, currentStageIndex + 1)} of {CUSTOMER_TIMELINE_STAGES.length}
                   </span>
                 </div>
@@ -340,7 +340,7 @@ function TrackOrderContent() {
                       >
                         <div className="flex items-center justify-between mb-1.5">
                           <span
-                            className={`text-xs font-mono font-bold ${
+                            className={`text-[12px] font-semibold tabular-nums ${
                               current
                                 ? 'text-[#017A2B]'
                                 : completed
@@ -359,13 +359,13 @@ function TrackOrderContent() {
                           )}
                         </div>
                         <p
-                          className={`text-xs font-bold leading-snug ${
+                          className={`text-[14px] font-semibold leading-snug ${
                             completed ? 'text-[#0F1F3D]' : 'text-slate-400'
                           }`}
                         >
                           {stage.label}
                         </p>
-                        <p className="text-[11px] text-slate-500 mt-1 leading-snug">{stage.desc}</p>
+                        <p className="text-[12px] font-normal text-slate-500 mt-1 leading-snug">{stage.desc}</p>
                       </div>
                     );
                   })}
@@ -399,10 +399,10 @@ function TrackOrderContent() {
                       }}
                     />
                     {data.driver?.lastLocationAt && (
-                      <p className="text-xs text-slate-600 flex items-center gap-1.5">
+                      <p className="text-[12px] font-medium text-slate-600 flex items-center gap-1.5">
                         <Truck className="w-3.5 h-3.5 text-emerald-600" />
                         Last verified driver GPS ping:{' '}
-                        <span className="font-mono">
+                        <span className="tabular-nums">
                           {new Date(data.driver.lastLocationAt).toLocaleString('en-IN')}
                         </span>
                       </p>
@@ -415,26 +415,26 @@ function TrackOrderContent() {
                         <Navigation className="w-5 h-5 text-[#01A039]" />
                       </div>
                       <div>
-                        <p className="text-xs font-mono text-slate-500">LIVE MAP TELEMETRY STATUS</p>
-                        <h3 className="text-base font-bold text-[#0F1F3D] mt-0.5">
+                        <p className="text-[12px] font-medium text-[#017A2B]">Live Map Telemetry Status</p>
+                        <h3 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D] mt-0.5 leading-[1.3]">
                           Live GPS Map Unavailable Until Driver Shares Location
                         </h3>
-                        <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                        <p className="text-[15px] font-normal text-slate-600 mt-1.5 leading-[1.6]">
                           To avoid showing simulated locations, the live route map appears automatically only when the assigned driver enables real-time GPS coordinates during pickup or active transit.
                         </p>
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-[13px]">
                       <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                        <p className="text-slate-500">Origin Hub</p>
-                        <p className="font-bold text-[#0F1F3D] mt-0.5">
+                        <p className="text-[12px] font-medium text-slate-500">Origin Hub</p>
+                        <p className="font-semibold text-[#0F1F3D] mt-0.5">
                           {data.shipment.pickupCity}, {data.shipment.pickupState} ({data.shipment.pickupPincode})
                         </p>
                       </div>
                       <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                        <p className="text-slate-500">Destination Hub</p>
-                        <p className="font-bold text-[#0F1F3D] mt-0.5">
+                        <p className="text-[12px] font-medium text-slate-500">Destination Hub</p>
+                        <p className="font-semibold text-[#0F1F3D] mt-0.5">
                           {data.shipment.deliveryCity}, {data.shipment.deliveryState} ({data.shipment.deliveryPincode})
                         </p>
                       </div>
@@ -445,30 +445,30 @@ function TrackOrderContent() {
 
               {/* Scan History + POD */}
               <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm">
-                <h2 className="text-base font-bold text-[#0F1F3D]">Shipment Scan &amp; Event History</h2>
+                <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Shipment Scan &amp; Event History</h2>
                 <div className="divide-y divide-slate-100">
                   {data.events.map((ev) => (
-                    <div key={ev.id} className="py-3 first:pt-0 last:pb-0 space-y-1">
-                      <div className="flex items-center justify-between gap-2 text-xs">
+                    <div key={ev.id} className="py-3.5 first:pt-0 last:pb-0 space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 text-[14px]">
                         <span className="font-semibold text-[#0F1F3D] capitalize">
                           {ev.status.replace(/_/g, ' ')}
                         </span>
-                        <span className="font-mono text-slate-500">
+                        <span className="text-[12px] font-medium text-slate-500 tabular-nums">
                           {new Date(ev.createdAt).toLocaleString('en-IN')}
                         </span>
                       </div>
-                      <p className="text-xs font-medium text-[#017A2B] inline-flex items-center gap-1">
-                        <MapPin className="w-3 h-3" /> {ev.locationLabel}
+                      <p className="text-[13px] font-medium text-[#017A2B] inline-flex items-center gap-1.5">
+                        <MapPin className="w-3.5 h-3.5" /> {ev.locationLabel}
                       </p>
-                      <p className="text-xs text-slate-600">{ev.remarks}</p>
+                      <p className="text-[14px] font-normal text-slate-600 leading-[1.6]">{ev.remarks}</p>
                     </div>
                   ))}
                 </div>
                 {data.shipment.podDocumentName && (
-                  <div className="pt-3 border-t border-slate-100 text-xs text-emerald-700 flex items-center gap-2">
-                    <PackageCheck className="w-4 h-4" />
+                  <div className="pt-3.5 border-t border-slate-100 text-[13px] text-emerald-700 flex items-center gap-2 font-medium">
+                    <PackageCheck className="w-4 h-4 shrink-0" />
                     <span>
-                      Proof of Delivery: <span className="font-mono">{data.shipment.podDocumentName}</span>
+                      Proof of Delivery: <span className="font-semibold">{data.shipment.podDocumentName}</span>
                     </span>
                   </div>
                 )}
@@ -485,7 +485,7 @@ export default function TrackPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-6xl mx-auto px-4 py-16 text-sm text-slate-500">
+        <div className="max-w-6xl mx-auto px-4 py-16 text-[15px] font-normal text-slate-500">
           Loading tracking console...
         </div>
       }

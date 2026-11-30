@@ -76,14 +76,14 @@ export default function AdminLoginPage() {
         <div className="space-y-3">
           <LuxLogixMark compact />
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#017A2B]">
+            <div className="flex items-center gap-2 text-[12px] font-medium text-[#017A2B]">
               <ShieldCheck className="w-4 h-4" />
-              <span>LUXLOGIX OPERATIONS CONTROL</span>
+              <span>LuxLogix Operations Control</span>
             </div>
-            <h1 className="text-2xl font-bold text-[#0F1F3D]">
+            <h1 className="text-[24px] sm:text-[28px] font-bold tracking-[-0.02em] leading-[1.2] text-[#0F1F3D]">
               {adminClaimed ? 'Administrator Sign In' : 'First-Run Administrator Setup'}
             </h1>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-[15px] font-normal text-slate-600 leading-[1.6]">
               {adminClaimed
                 ? 'Authorized operations staff only. Sign in with the owner Google account or administrator passcode.'
                 : 'No administrator passcode is configured yet. Create a strong passcode (minimum 6 characters) to initialize control-tower access.'}
@@ -95,12 +95,12 @@ export default function AdminLoginPage() {
           type="button"
           onClick={handleGoogleAdmin}
           disabled={loading}
-          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#0F1F3D] bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors"
+          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-[14px] sm:text-[15px] font-semibold text-[#0F1F3D] bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors"
         >
           Sign In with Authorized Google Account
         </button>
 
-        <div className="relative flex items-center text-xs text-slate-400">
+        <div className="relative flex items-center text-[12px] font-medium text-slate-400">
           <span className="flex-1 border-t border-slate-200" />
           <span className="px-3">or administrator passcode</span>
           <span className="flex-1 border-t border-slate-200" />
@@ -108,7 +108,7 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handlePasscodeSubmit} className="space-y-3.5">
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-[12px] font-medium text-[#0F1F3D] mb-1.5">
               {adminClaimed ? 'Administrator Passcode' : 'Create Administrator Passcode'}
             </label>
             <div className="relative">
@@ -120,14 +120,14 @@ export default function AdminLoginPage() {
                 value={passcode}
                 onChange={(e) => setPasscode(e.target.value)}
                 placeholder="Enter passcode (min 6 chars)"
-                className="w-full pl-9 pr-3.5 py-2.5 text-sm border border-slate-300 rounded-lg"
+                className="w-full pl-9 pr-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-lg"
               />
             </div>
           </div>
 
           {!adminClaimed && (
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Confirm Administrator Passcode</label>
+              <label className="block text-[12px] font-medium text-[#0F1F3D] mb-1.5">Confirm Administrator Passcode</label>
               <div className="relative">
                 <KeyRound className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                 <input
@@ -137,25 +137,25 @@ export default function AdminLoginPage() {
                   value={confirmPasscode}
                   onChange={(e) => setConfirmPasscode(e.target.value)}
                   placeholder="Re-enter passcode"
-                  className="w-full pl-9 pr-3.5 py-2.5 text-sm border border-slate-300 rounded-lg"
+                  className="w-full pl-9 pr-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-lg"
                 />
               </div>
             </div>
           )}
 
-          {error && <p className="text-xs text-red-700 bg-red-50 border border-red-200 p-2.5 rounded-lg">{error}</p>}
+          {error && <p className="text-[12px] font-medium text-red-700 bg-red-50 border border-red-200 p-2.5 rounded-lg">{error}</p>}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[44px] text-sm font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[44px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl transition-colors"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4" />}
             {adminClaimed ? 'Access Control Tower' : 'Claim & Open Admin Console'}
           </button>
         </form>
 
-        <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+        <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-[12px] font-medium text-slate-600">
           <Link href="/customer/login" className="hover:text-[#017A2B] inline-flex items-center gap-1">
             Customer Portal <ArrowRight className="w-3 h-3" />
           </Link>

@@ -13,7 +13,7 @@ const FAQ_CATEGORIES = [
       },
       {
         q: 'Do you support both single parcels and full commercial truckloads?',
-        a: 'Yes. We operate 12 vehicle categories ranging from 20 kg Two-Wheeler parcels and Tata Ace loads up to 32 Feet multi-axle containers and 25,000 kg Heavy Commercial Vehicles.',
+        a: 'Yes. We operate 12 vehicle categories ranging from 20 kg Two-Wheeler parcels and Tata Ace loads up to 22 Feet closed-body containers and 25,000 kg Heavy Commercial Vehicles.',
       },
       {
         q: 'Can I cancel a shipment and receive a refund?',
@@ -66,10 +66,10 @@ export default function FaqPage() {
   return (
     <div className="bg-white text-[#0F1F3D] py-14 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto space-y-12">
-        <div className="space-y-2">
-          <p className="text-xs font-mono font-bold text-[#017A2B]">KNOWLEDGE BASE</p>
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#0F1F3D]">Frequently Asked Questions</h1>
-          <p className="text-sm sm:text-base text-slate-600">
+        <div className="space-y-2.5">
+          <p className="text-[12px] font-medium text-[#017A2B] tracking-[0.01em]">Knowledge Base</p>
+          <h1 className="text-[30px] sm:text-[38px] lg:text-[44px] font-bold tracking-[-0.025em] leading-[1.12] text-[#0F1F3D]">Frequently Asked Questions</h1>
+          <p className="text-[15px] sm:text-[16px] font-normal text-slate-600 leading-[1.65]">
             Everything you need to know about shipping across India with LuxLogix.
           </p>
         </div>
@@ -77,12 +77,12 @@ export default function FaqPage() {
         <div className="space-y-10">
           {FAQ_CATEGORIES.map((group) => (
             <section key={group.category} className="space-y-4">
-              <h2 className="text-xl font-bold text-[#0F1F3D] pb-2 border-b border-slate-200">{group.category}</h2>
+              <h2 className="text-[23px] sm:text-[26px] lg:text-[30px] font-semibold tracking-[-0.02em] text-[#0F1F3D] pb-2.5 border-b border-slate-200">{group.category}</h2>
               <div className="space-y-4">
                 {group.items.map((item) => (
-                  <div key={item.q} className="border border-slate-200 rounded-xl p-5 bg-slate-50/60">
-                    <h3 className="text-sm sm:text-base font-bold text-[#0F1F3D]">{item.q}</h3>
-                    <p className="text-sm text-slate-600 mt-2 leading-relaxed">{item.a}</p>
+                  <div key={item.q} className="border border-slate-200 rounded-xl p-5 sm:p-6 bg-slate-50/60">
+                    <h3 className="text-[18px] sm:text-[19px] font-semibold tracking-[-0.015em] text-[#0F1F3D] leading-[1.3]">{item.q}</h3>
+                    <p className="text-[15px] font-normal text-slate-600 mt-2 leading-[1.65]">{item.a}</p>
                   </div>
                 ))}
               </div>
@@ -91,15 +91,15 @@ export default function FaqPage() {
         </div>
 
         <div className="bg-gradient-to-r from-[#0F1F3D] to-[#1A3260] text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 className="text-lg font-bold">Need help with an active consignment?</h2>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1">
+          <div className="space-y-1">
+            <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em]">Need help with an active consignment?</h2>
+            <p className="text-[14px] font-normal text-slate-200 leading-[1.6]">
               Call {BRAND.phone} (24x7 Pan India Support) or submit a support ticket online.
             </p>
           </div>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] text-sm font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-5 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl whitespace-nowrap"
           >
             Contact Support <ArrowRight className="w-4 h-4" />
           </Link>

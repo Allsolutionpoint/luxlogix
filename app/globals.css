@@ -2,15 +2,17 @@
 @import "tw-animate-css";
 
 @theme {
-  --font-sans: var(--font-jetbrains), monospace;
-  --font-heading: var(--font-jetbrains), monospace;
-  --font-mono: var(--font-jetbrains), monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: var(--font-jetbrains), monospace;
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    text-rendering: optimizeLegibility;
   }
 
   h1,
@@ -19,13 +21,27 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-jetbrains), monospace;
+    font-family: var(--font-poppins), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   body {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
     background-color: #ffffff;
     color: #0F1F3D;
+    line-height: 1.6;
+    letter-spacing: -0.005em;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   button:not(:disabled),

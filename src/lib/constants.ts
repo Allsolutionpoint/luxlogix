@@ -34,9 +34,9 @@ export const LOGISTICS_SERVICES: ServiceDefinition[] = [
     category: 'Freight',
     summary: 'Dedicated closed-body containers and commercial trucks for point-to-point bulk interstate freight.',
     description:
-      'Dedicated vehicles from 14 Feet trucks to 32 Feet multi-axle containers moving directly from your loading dock to destination warehouse with zero hub re-handling.',
+      'Dedicated vehicles from 14 Feet trucks to 22 Feet closed-body containers moving directly from your loading dock to destination warehouse with zero hub re-handling.',
     transitSla: '24–72 Hours Interstate',
-    recommendedVehicles: ['14 Feet Truck', '17 Feet Truck', '22 Feet Truck', '32 Feet Truck', 'Container Truck'],
+    recommendedVehicles: ['14 Feet Truck', '17 Feet Truck', '22 Feet Truck', '22 Feet Container', 'Container Truck'],
     startingRateLabel: 'From ₹2,200 base + ₹36/km',
     benefits: [
       'Zero transshipment or intermediate sorting delays',
@@ -216,11 +216,11 @@ export const LOGISTICS_SERVICES: ServiceDefinition[] = [
     title: 'Heavy Goods Transportation',
     shortTitle: 'Heavy Goods',
     category: 'Freight',
-    summary: 'High-payload 19ft to 32ft and Heavy Commercial Vehicles engineered for industrial & over-dimensional cargo.',
+    summary: 'High-payload 19ft to 22ft Containers and Heavy Commercial Vehicles engineered for industrial & over-dimensional cargo.',
     description:
       'Specialized heavy haulage for construction materials, turbines, steel coils, and industrial equipment across national highway corridors.',
     transitSla: '3–7 Days Pan India',
-    recommendedVehicles: ['19 Feet Truck', '22 Feet Truck', '32 Feet Truck', 'Heavy Commercial Vehicle'],
+    recommendedVehicles: ['19 Feet Truck', '22 Feet Truck', '22 Feet Container', 'Heavy Commercial Vehicle'],
     startingRateLabel: 'From ₹3,400–₹9,500 base',
     benefits: [
       'High-capacity axles up to 25,000 kg payload',
@@ -289,7 +289,7 @@ export const LOGISTICS_SERVICES: ServiceDefinition[] = [
     description:
       'Cross-border state logistics with complete e-Waybill documentation, border check-post clearance expertise, and predictable transit SLAs.',
     transitSla: '2–6 Days Cross-Country',
-    recommendedVehicles: ['14 Feet Truck', '17 Feet Truck', '19 Feet Truck', '22 Feet Truck', '32 Feet Truck', 'Container Truck'],
+    recommendedVehicles: ['14 Feet Truck', '17 Feet Truck', '19 Feet Truck', '22 Feet Truck', '22 Feet Container', 'Container Truck'],
     startingRateLabel: 'From ₹2,200 base + ₹36/km',
     benefits: [
       'All-India National Permit vehicles with weatherproof containers',
@@ -325,8 +325,8 @@ export const VEHICLE_CATEGORIES: VehicleCategorySpec[] = [
   { category: '17 Feet Truck', capacityKg: 5500, volumeCft: 780, dimensionsFt: '17 × 6.8 × 6.8 ft', idealFor: 'Medium FTL & multi-pallet distribution', baseFareInr: 2800, perKmInr: 42 },
   { category: '19 Feet Truck', capacityKg: 7000, volumeCft: 950, dimensionsFt: '19 × 7 × 7.2 ft', idealFor: 'Industrial goods & auto components', baseFareInr: 3400, perKmInr: 48 },
   { category: '22 Feet Truck', capacityKg: 9000, volumeCft: 1180, dimensionsFt: '22 × 7.5 × 7.2 ft', idealFor: 'High-volume B2B & regional hub transfers', baseFareInr: 4200, perKmInr: 56 },
-  { category: '32 Feet Truck', capacityKg: 15000, volumeCft: 1950, dimensionsFt: '32 × 8 × 7.6 ft', idealFor: 'Single/Multi-axle trunk FTL corridors', baseFareInr: 6500, perKmInr: 72 },
-  { category: 'Container Truck', capacityKg: 18000, volumeCft: 2200, dimensionsFt: '32 × 8 × 8.5 ft', idealFor: 'Weatherproof high-security interstate cargo', baseFareInr: 7200, perKmInr: 78 },
+  { category: '22 Feet Container', capacityKg: 12000, volumeCft: 1450, dimensionsFt: '22 × 8 × 8 ft', idealFor: 'Weatherproof 22ft container trunk FTL corridors', baseFareInr: 5200, perKmInr: 64 },
+  { category: 'Container Truck', capacityKg: 14000, volumeCft: 1650, dimensionsFt: '22 × 8 × 8.5 ft', idealFor: 'High-cube weatherproof 22ft interstate container cargo', baseFareInr: 5800, perKmInr: 68 },
   { category: 'Heavy Commercial Vehicle', capacityKg: 25000, volumeCft: 2800, dimensionsFt: '40 ft Flatbed / Multi-Axle', idealFor: 'Heavy machinery, steel & EPC infrastructure', baseFareInr: 9500, perKmInr: 95 },
 ];
 

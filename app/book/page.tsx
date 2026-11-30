@@ -613,18 +613,18 @@ function BookShipmentContent() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-5">
           <div>
-            <p className="text-xs font-mono text-[#017A2B]">STEP-BY-STEP SHIPMENT BOOKING</p>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#0F1F3D] mt-1">
+            <p className="text-[12px] font-medium text-[#017A2B] tracking-[0.01em]">Step-by-Step Shipment Booking</p>
+            <h1 className="text-[28px] sm:text-[34px] lg:text-[40px] font-bold tracking-[-0.025em] leading-[1.15] text-[#0F1F3D] mt-1.5">
               {bookingMode === 'truck' ? 'Book a Truck Across India' : 'Post & Book a Commercial Load'}
             </h1>
-            <p className="text-sm text-slate-600 mt-1">
+            <p className="text-[15px] sm:text-[16px] font-normal text-slate-600 leading-[1.6] mt-1.5">
               Complete the 8 quick steps below to validate PIN codes, review transparent GST pricing, and receive your Tracking ID.
             </p>
           </div>
           {!user && (
             <Link
               href="/customer/login"
-              className="text-xs font-semibold text-[#0F1F3D] underline underline-offset-4 hover:text-[#017A2B] whitespace-nowrap"
+              className="text-[14px] font-semibold text-[#0F1F3D] underline underline-offset-4 hover:text-[#017A2B] whitespace-nowrap"
             >
               Sign in for Saved Addresses →
             </Link>
@@ -651,33 +651,33 @@ function BookShipmentContent() {
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <div>
-                  <p className="text-xs font-mono text-emerald-700">BOOKING CONFIRMED</p>
-                  <h2 className="text-2xl font-bold text-[#0F1F3D] mt-0.5">
-                    Tracking ID: <span className="font-mono">{booked.trackingId}</span>
+                  <p className="text-[12px] font-medium text-emerald-700">Booking Confirmed</p>
+                  <h2 className="text-[20px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#0F1F3D] mt-0.5">
+                    Tracking ID: <span className="tabular-nums">{booked.trackingId}</span>
                   </h2>
-                  <p className="text-sm text-slate-600 mt-1">
+                  <p className="text-[15px] font-normal text-slate-600 mt-1">
                     {booked.pickupCity} → {booked.deliveryCity} · {booked.vehicleCategory} · Est. Delivery:{' '}
-                    <span className="font-mono font-medium text-[#0F1F3D]">{booked.estimatedDeliveryDate}</span>
+                    <span className="font-medium tabular-nums text-[#0F1F3D]">{booked.estimatedDeliveryDate}</span>
                   </p>
                 </div>
               </div>
 
               {paymentReceipt ? (
                 <div className="border border-emerald-200 bg-emerald-50 rounded-xl p-5 space-y-2">
-                  <p className="text-sm font-bold text-[#0F1F3D]">Payment &amp; Tax Invoice Generated</p>
-                  <p className="text-xs text-emerald-800 font-mono">
+                  <p className="text-[15px] font-semibold text-[#0F1F3D]">Payment &amp; Tax Invoice Generated</p>
+                  <p className="text-[13px] font-medium text-emerald-800 tabular-nums">
                     Invoice No: {paymentReceipt.invoiceNumber} · Amount: ₹{paymentReceipt.amountInr.toLocaleString('en-IN')} · Mode: {paymentReceipt.mode}
                   </p>
                   <div className="pt-3 flex flex-wrap gap-3">
                     <Link
                       href={`/track?id=${booked.trackingId}`}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-xs font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-[14px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl"
                     >
                       Track Order Progress
                     </Link>
                     <Link
                       href="/customer/dashboard"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-xs font-semibold text-[#0F1F3D] bg-white border border-slate-200 rounded-xl hover:bg-slate-50"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-[14px] font-semibold text-[#0F1F3D] bg-white border border-slate-200 rounded-xl hover:bg-slate-50"
                     >
                       Open Customer Dashboard
                     </Link>
@@ -686,11 +686,11 @@ function BookShipmentContent() {
               ) : (
                 <div className="border border-slate-200 rounded-xl p-5 space-y-4">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-base font-bold text-[#0F1F3D] inline-flex items-center gap-2">
+                    <h3 className="text-[18px] font-semibold text-[#0F1F3D] inline-flex items-center gap-2">
                       <CreditCard className="w-4 h-4 text-[#01A039]" />
                       Complete Payment
                     </h3>
-                    <span className="font-mono text-lg font-bold text-[#0F1F3D] tabular-nums">
+                    <span className="font-heading text-[20px] font-bold text-[#0F1F3D] tabular-nums">
                       ₹{booked.totalAmountInr.toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -707,7 +707,7 @@ function BookShipmentContent() {
                         key={m.id}
                         type="button"
                         onClick={() => setPayMethod(m.id as typeof payMethod)}
-                        className={`px-3 py-2.5 min-h-[42px] text-xs font-semibold rounded-xl border transition-colors ${
+                        className={`px-3 py-2.5 min-h-[42px] text-[13px] font-semibold rounded-xl border transition-colors ${
                           payMethod === m.id
                             ? 'border-[#01A039] bg-[#F1FAF4] text-[#017A2B]'
                             : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
@@ -719,14 +719,14 @@ function BookShipmentContent() {
                   </div>
 
                   {error && (
-                    <p className="text-xs text-red-700 bg-red-50 border border-red-200 p-2.5 rounded-lg">{error}</p>
+                    <p className="text-[13px] text-red-700 bg-red-50 border border-red-200 p-2.5 rounded-lg">{error}</p>
                   )}
 
                   <button
                     type="button"
                     disabled={payLoading}
                     onClick={handlePaymentSubmit}
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] text-sm font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
                   >
                     {payLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4" />}
                     {payMethod === 'cod'
@@ -738,32 +738,32 @@ function BookShipmentContent() {
             </div>
 
             <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm">
-              <h3 className="text-base font-bold text-[#0F1F3D]">Booked Tariff Summary</h3>
+              <h3 className="text-[18px] font-semibold text-[#0F1F3D]">Booked Tariff Summary</h3>
               {quote && (
-                <dl className="space-y-2 text-sm">
+                <dl className="space-y-2 text-[14px]">
                   <div className="flex justify-between">
                     <dt className="text-slate-600">Base Vehicle Fare</dt>
-                    <dd className="font-mono tabular-nums">₹{quote.baseChargeInr.toLocaleString('en-IN')}</dd>
+                    <dd className="font-medium tabular-nums">₹{quote.baseChargeInr.toLocaleString('en-IN')}</dd>
                   </div>
                   <div className="flex justify-between">
                     <dt className="text-slate-600">Distance ({quote.distanceKm} km)</dt>
-                    <dd className="font-mono tabular-nums">₹{quote.distanceChargeInr.toLocaleString('en-IN')}</dd>
+                    <dd className="font-medium tabular-nums">₹{quote.distanceChargeInr.toLocaleString('en-IN')}</dd>
                   </div>
                   <div className="flex justify-between">
                     <dt className="text-slate-600">Weight ({quote.chargeableWeightKg} kg)</dt>
-                    <dd className="font-mono tabular-nums">₹{quote.weightChargeInr.toLocaleString('en-IN')}</dd>
+                    <dd className="font-medium tabular-nums">₹{quote.weightChargeInr.toLocaleString('en-IN')}</dd>
                   </div>
                   <div className="flex justify-between">
                     <dt className="text-slate-600">Speed / Add-ons</dt>
-                    <dd className="font-mono tabular-nums">₹{quote.addonsChargeInr.toLocaleString('en-IN')}</dd>
+                    <dd className="font-medium tabular-nums">₹{quote.addonsChargeInr.toLocaleString('en-IN')}</dd>
                   </div>
                   <div className="flex justify-between">
                     <dt className="text-slate-600">GST (18%)</dt>
-                    <dd className="font-mono tabular-nums">₹{quote.gstInr.toLocaleString('en-IN')}</dd>
+                    <dd className="font-medium tabular-nums">₹{quote.gstInr.toLocaleString('en-IN')}</dd>
                   </div>
-                  <div className="flex justify-between pt-3 border-t border-slate-200 font-bold text-base text-[#0F1F3D]">
+                  <div className="flex justify-between pt-3 border-t border-slate-200 font-semibold text-[16px] text-[#0F1F3D]">
                     <dt>Total Payable</dt>
-                    <dd className="font-mono tabular-nums text-[#017A2B]">
+                    <dd className="tabular-nums text-[#017A2B]">
                       ₹{quote.totalAmountInr.toLocaleString('en-IN')}
                     </dd>
                   </div>
@@ -771,7 +771,7 @@ function BookShipmentContent() {
               )}
               <Link
                 href={`/track?id=${booked.trackingId}`}
-                className="block w-full text-center px-4 py-3 text-xs font-semibold text-[#0F1F3D] bg-slate-100 hover:bg-slate-200 rounded-xl"
+                className="block w-full text-center px-4 py-3 text-[14px] font-semibold text-[#0F1F3D] bg-slate-100 hover:bg-slate-200 rounded-xl"
               >
                 Open Shipment Tracking Page
               </Link>
@@ -781,11 +781,11 @@ function BookShipmentContent() {
           <div className="space-y-6">
             {/* Step Progress Indicator */}
             <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-[#0F1F3D]">
+              <div className="flex items-center justify-between text-[12px] font-medium">
+                <span className="font-semibold text-[#0F1F3D]">
                   Step {step} of {WIZARD_STEPS.length}: {WIZARD_STEPS[step - 1].label}
                 </span>
-                <span className="font-mono text-slate-500 tabular-nums">
+                <span className="text-slate-500 tabular-nums">
                   {Math.round((step / WIZARD_STEPS.length) * 100)}% Complete
                 </span>
               </div>
@@ -805,7 +805,7 @@ function BookShipmentContent() {
                       key={s.id}
                       type="button"
                       onClick={() => jumpToStep(s.id)}
-                      className={`flex flex-col items-center justify-center p-2 rounded-xl text-[11px] font-medium transition-colors border ${
+                      className={`flex flex-col items-center justify-center p-2 rounded-xl text-[12px] font-medium transition-colors border ${
                         active
                           ? 'bg-[#0F1F3D] text-white border-[#0F1F3D]'
                           : done
@@ -836,16 +836,16 @@ function BookShipmentContent() {
                   {step === 1 && (
                     <div className="space-y-5">
                       <div>
-                        <p className="text-xs font-mono text-[#01A039]">STEP 01 · ORIGIN DETAILS</p>
-                        <h2 className="text-xl font-bold text-[#0F1F3D] mt-0.5">Enter Pickup Location</h2>
-                        <p className="text-xs text-slate-600 mt-1">
+                        <p className="text-[12px] font-medium text-[#017A2B]">Step 01 · Origin Details</p>
+                        <h2 className="text-[20px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#0F1F3D] mt-1">Enter Pickup Location</h2>
+                        <p className="text-[15px] font-normal text-slate-600 leading-[1.6] mt-1">
                           Type a 6-digit Indian PIN code to verify pickup coverage automatically, or select a hub city.
                         </p>
                       </div>
 
                       {savedAddresses.length > 0 && (
                         <div className="space-y-2">
-                          <p className="text-xs font-semibold text-slate-700">Use Saved Pickup Address:</p>
+                          <p className="text-[12px] font-medium text-slate-700">Use Saved Pickup Address:</p>
                           <div className="flex flex-wrap gap-2">
                             {savedAddresses.map((addr) => (
                               <button
@@ -862,7 +862,7 @@ function BookShipmentContent() {
                                   setSenderPhone((prev) => prev || addr.contactPhone);
                                   void verifyPincode(addr.pincode, 'pickup');
                                 }}
-                                className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 hover:border-[#01A039] hover:bg-[#F1FAF4] text-[#0F1F3D]"
+                                className="px-3 py-1.5 text-[12px] font-medium rounded-lg border border-slate-200 bg-slate-50 hover:border-[#01A039] hover:bg-[#F1FAF4] text-[#0F1F3D]"
                               >
                                 {addr.label} ({addr.city} · {addr.pincode})
                               </button>
@@ -872,7 +872,7 @@ function BookShipmentContent() {
                       )}
 
                       <div className="flex flex-wrap gap-2 items-center">
-                        <span className="text-xs text-slate-500">Quick Hubs:</span>
+                        <span className="text-[12px] font-medium text-slate-500">Quick Hubs:</span>
                         {SUGGESTED_HUB_CITIES.slice(0, 5).map((hub) => (
                           <button
                             key={hub.pin}
@@ -883,7 +883,7 @@ function BookShipmentContent() {
                               setPickupState(hub.state);
                               void verifyPincode(hub.pin, 'pickup');
                             }}
-                            className="px-2.5 py-1 text-xs rounded-lg border border-slate-200 hover:border-[#01A039] hover:bg-[#F1FAF4] text-[#0F1F3D] bg-white"
+                            className="px-2.5 py-1 text-[12px] font-medium rounded-lg border border-slate-200 hover:border-[#01A039] hover:bg-[#F1FAF4] text-[#0F1F3D] bg-white"
                           >
                             {hub.city} ({hub.pin})
                           </button>
@@ -892,7 +892,7 @@ function BookShipmentContent() {
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                          <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          <label className="block text-[12px] font-medium text-slate-700 mb-1">
                             Pickup PIN Code *
                           </label>
                           <input
@@ -908,11 +908,11 @@ function BookShipmentContent() {
                               }
                             }}
                             placeholder="e.g. 110001"
-                            className="w-full px-3.5 py-2.5 text-sm font-mono border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
+                            className="w-full px-3.5 py-2.5 text-[15px] font-normal tabular-nums border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          <label className="block text-[12px] font-medium text-slate-700 mb-1">
                             Pickup City *
                           </label>
                           <input
@@ -921,17 +921,17 @@ function BookShipmentContent() {
                             value={pickupCity}
                             onChange={(e) => setPickupCity(e.target.value)}
                             placeholder="Enter city name"
-                            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
+                            className="w-full px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          <label className="block text-[12px] font-medium text-slate-700 mb-1">
                             Pickup State / UT *
                           </label>
                           <select
                             value={pickupState}
                             onChange={(e) => setPickupState(e.target.value)}
-                            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-[#01A039]"
+                            className="w-full px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-[#01A039]"
                           >
                             {INDIAN_STATES_AND_UTS.map((st) => (
                               <option key={st} value={st}>
@@ -943,12 +943,12 @@ function BookShipmentContent() {
                       </div>
 
                       {pickupPinStatus.loading && (
-                        <p className="text-xs text-slate-500 inline-flex items-center gap-1.5">
+                        <p className="text-[12px] font-medium text-slate-500 inline-flex items-center gap-1.5">
                           <Loader2 className="w-3.5 h-3.5 animate-spin" /> Validating PIN coverage...
                         </p>
                       )}
                       {!pickupPinStatus.loading && pickupPinStatus.serviceable === true && (
-                        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center gap-2">
+                        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[13px] font-normal text-emerald-900 flex items-center gap-2">
                           <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
                           <span>
                             Pickup active at <strong>{pickupPinStatus.city}</strong> · Dispatch Hub:{' '}
@@ -957,14 +957,14 @@ function BookShipmentContent() {
                         </div>
                       )}
                       {!pickupPinStatus.loading && pickupPinStatus.serviceable === false && (
-                        <div className="p-3 rounded-xl bg-slate-100 border border-slate-300 text-xs text-slate-800 flex items-center gap-2">
+                        <div className="p-3 rounded-xl bg-slate-100 border border-slate-300 text-[13px] font-normal text-slate-800 flex items-center gap-2">
                           <Info className="w-4 h-4 shrink-0 text-slate-600" />
                           <span>{pickupPinStatus.message}</span>
                         </div>
                       )}
 
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        <label className="block text-[12px] font-medium text-slate-700 mb-1">
                           Complete Pickup Address *
                         </label>
                         <textarea
@@ -972,9 +972,9 @@ function BookShipmentContent() {
                           value={pickupAddress}
                           onChange={(e) => setPickupAddress(e.target.value)}
                           placeholder="Building No., Street / Industrial Area, Loading Dock, Landmark"
-                          className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
+                          className="w-full px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
                         />
-                        <p className="text-[11px] text-slate-500 mt-1">
+                        <p className="text-[12px] font-normal text-slate-500 mt-1.5">
                           Include floor or warehouse gate number so our driver locates your pickup smoothly.
                         </p>
                       </div>
@@ -985,16 +985,16 @@ function BookShipmentContent() {
                   {step === 2 && (
                     <div className="space-y-5">
                       <div>
-                        <p className="text-xs font-mono text-[#01A039]">STEP 02 · DESTINATION DETAILS</p>
-                        <h2 className="text-xl font-bold text-[#0F1F3D] mt-0.5">Enter Delivery Location</h2>
-                        <p className="text-xs text-slate-600 mt-1">
+                        <p className="text-[12px] font-medium text-[#017A2B]">Step 02 · Destination Details</p>
+                        <h2 className="text-[20px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#0F1F3D] mt-1">Enter Delivery Location</h2>
+                        <p className="text-[15px] font-normal text-slate-600 leading-[1.6] mt-1">
                           Enter the destination 6-digit PIN code to verify delivery coverage, Express speed, and COD eligibility.
                         </p>
                       </div>
 
                       {savedAddresses.length > 0 && (
                         <div className="space-y-2">
-                          <p className="text-xs font-semibold text-slate-700">Use Saved Delivery Address:</p>
+                          <p className="text-[12px] font-medium text-slate-700">Use Saved Delivery Address:</p>
                           <div className="flex flex-wrap gap-2">
                             {savedAddresses.map((addr) => (
                               <button
@@ -1011,7 +1011,7 @@ function BookShipmentContent() {
                                   setReceiverPhone((prev) => prev || addr.contactPhone);
                                   void verifyPincode(addr.pincode, 'delivery');
                                 }}
-                                className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 hover:border-[#01A039] hover:bg-[#F1FAF4] text-[#0F1F3D]"
+                                className="px-3 py-1.5 text-[12px] font-medium rounded-lg border border-slate-200 bg-slate-50 hover:border-[#01A039] hover:bg-[#F1FAF4] text-[#0F1F3D]"
                               >
                                 {addr.label} ({addr.city} · {addr.pincode})
                               </button>
@@ -1021,7 +1021,7 @@ function BookShipmentContent() {
                       )}
 
                       <div className="flex flex-wrap gap-2 items-center">
-                        <span className="text-xs text-slate-500">Quick Hubs:</span>
+                        <span className="text-[12px] font-medium text-slate-500">Quick Hubs:</span>
                         {SUGGESTED_HUB_CITIES.slice(1, 6).map((hub) => (
                           <button
                             key={hub.pin}
@@ -1032,7 +1032,7 @@ function BookShipmentContent() {
                               setDeliveryState(hub.state);
                               void verifyPincode(hub.pin, 'delivery');
                             }}
-                            className="px-2.5 py-1 text-xs rounded-lg border border-slate-200 hover:border-[#01A039] hover:bg-[#F1FAF4] text-[#0F1F3D] bg-white"
+                            className="px-2.5 py-1 text-[12px] font-medium rounded-lg border border-slate-200 hover:border-[#01A039] hover:bg-[#F1FAF4] text-[#0F1F3D] bg-white"
                           >
                             {hub.city} ({hub.pin})
                           </button>
@@ -1041,7 +1041,7 @@ function BookShipmentContent() {
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                          <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          <label className="block text-[12px] font-medium text-slate-700 mb-1">
                             Delivery PIN Code *
                           </label>
                           <input
@@ -1057,11 +1057,11 @@ function BookShipmentContent() {
                               }
                             }}
                             placeholder="e.g. 400001"
-                            className="w-full px-3.5 py-2.5 text-sm font-mono border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
+                            className="w-full px-3.5 py-2.5 text-[15px] font-normal tabular-nums border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          <label className="block text-[12px] font-medium text-slate-700 mb-1">
                             Delivery City *
                           </label>
                           <input
@@ -1070,17 +1070,17 @@ function BookShipmentContent() {
                             value={deliveryCity}
                             onChange={(e) => setDeliveryCity(e.target.value)}
                             placeholder="Enter destination city"
-                            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
+                            className="w-full px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          <label className="block text-[12px] font-medium text-slate-700 mb-1">
                             Delivery State / UT *
                           </label>
                           <select
                             value={deliveryState}
                             onChange={(e) => setDeliveryState(e.target.value)}
-                            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-[#01A039]"
+                            className="w-full px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-[#01A039]"
                           >
                             {INDIAN_STATES_AND_UTS.map((st) => (
                               <option key={st} value={st}>
@@ -1092,12 +1092,12 @@ function BookShipmentContent() {
                       </div>
 
                       {deliveryPinStatus.loading && (
-                        <p className="text-xs text-slate-500 inline-flex items-center gap-1.5">
+                        <p className="text-[12px] font-medium text-slate-500 inline-flex items-center gap-1.5">
                           <Loader2 className="w-3.5 h-3.5 animate-spin" /> Checking destination hub...
                         </p>
                       )}
                       {!deliveryPinStatus.loading && deliveryPinStatus.serviceable === true && (
-                        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center gap-2">
+                        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[13px] font-normal text-emerald-900 flex items-center gap-2">
                           <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
                           <span>
                             Delivery active at <strong>{deliveryPinStatus.city}</strong> · Hub:{' '}
@@ -1108,14 +1108,14 @@ function BookShipmentContent() {
                         </div>
                       )}
                       {!deliveryPinStatus.loading && deliveryPinStatus.serviceable === false && (
-                        <div className="p-3 rounded-xl bg-slate-100 border border-slate-300 text-xs text-slate-800 flex items-center gap-2">
+                        <div className="p-3 rounded-xl bg-slate-100 border border-slate-300 text-[13px] font-normal text-slate-800 flex items-center gap-2">
                           <Info className="w-4 h-4 shrink-0 text-slate-600" />
                           <span>{deliveryPinStatus.message}</span>
                         </div>
                       )}
 
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        <label className="block text-[12px] font-medium text-slate-700 mb-1">
                           Complete Delivery Address *
                         </label>
                         <textarea
@@ -1123,7 +1123,7 @@ function BookShipmentContent() {
                           value={deliveryAddress}
                           onChange={(e) => setDeliveryAddress(e.target.value)}
                           placeholder="Receiver Shop / Warehouse / Apartment, Floor, Landmark"
-                          className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
+                          className="w-full px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
                         />
                       </div>
                     </div>
@@ -1133,9 +1133,9 @@ function BookShipmentContent() {
                   {step === 3 && (
                     <div className="space-y-5">
                       <div>
-                        <p className="text-xs font-mono text-[#01A039]">STEP 03 · CARGO &amp; SERVICE TYPE</p>
-                        <h2 className="text-xl font-bold text-[#0F1F3D] mt-0.5">Select Goods &amp; Service Type</h2>
-                        <p className="text-xs text-slate-600 mt-1">
+                        <p className="text-[12px] font-medium text-[#017A2B]">Step 03 · Cargo &amp; Service Type</p>
+                        <h2 className="text-[20px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#0F1F3D] mt-1">Select Goods &amp; Service Type</h2>
+                        <p className="text-[15px] font-normal text-slate-600 leading-[1.6] mt-1">
                           Choose whether you want a dedicated truck, part-load shared space, or parcel delivery.
                         </p>
                       </div>
@@ -1157,8 +1157,8 @@ function BookShipmentContent() {
                               : 'border-slate-200 hover:bg-slate-50'
                           }`}
                         >
-                          <p className="text-sm font-bold text-[#0F1F3D]">Book a Dedicated Truck</p>
-                          <p className="text-xs text-slate-600 mt-0.5">
+                          <p className="text-[15px] font-semibold text-[#0F1F3D]">Book a Dedicated Truck</p>
+                          <p className="text-[12px] font-normal text-slate-600 mt-0.5">
                             Direct origin-to-destination commercial vehicle
                           </p>
                         </button>
@@ -1178,15 +1178,15 @@ function BookShipmentContent() {
                               : 'border-slate-200 hover:bg-slate-50'
                           }`}
                         >
-                          <p className="text-sm font-bold text-[#0F1F3D]">Book a Load / Parcel</p>
-                          <p className="text-xs text-slate-600 mt-0.5">
+                          <p className="text-[15px] font-semibold text-[#0F1F3D]">Book a Load / Parcel</p>
+                          <p className="text-[12px] font-normal text-slate-600 mt-0.5">
                             Pay only for box weight &amp; pallet space
                           </p>
                         </button>
                       </div>
 
                       <div className="space-y-2">
-                        <label className="block text-xs font-semibold text-slate-700">
+                        <label className="block text-[12px] font-medium text-slate-700">
                           Service Category *
                         </label>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -1206,8 +1206,8 @@ function BookShipmentContent() {
                                     : 'border-slate-200 bg-white hover:border-[#CBEAD6]'
                                 }`}
                               >
-                                <p className="text-xs font-bold text-[#0F1F3D]">{svc.title}</p>
-                                <p className="text-[11px] text-slate-500 mt-1 line-clamp-2">{svc.summary}</p>
+                                <p className="text-[14px] font-semibold text-[#0F1F3D]">{svc.title}</p>
+                                <p className="text-[12px] font-normal text-slate-600 leading-[1.5] mt-1 line-clamp-2">{svc.summary}</p>
                               </button>
                             );
                           })}
@@ -1215,7 +1215,7 @@ function BookShipmentContent() {
                       </div>
 
                       <div className="space-y-2">
-                        <label className="block text-xs font-semibold text-slate-700">
+                        <label className="block text-[12px] font-medium text-slate-700">
                           Delivery Speed Preference *
                         </label>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1234,10 +1234,10 @@ function BookShipmentContent() {
                                   : 'border-slate-200 bg-white text-[#0F1F3D] hover:bg-slate-50'
                               }`}
                             >
-                              <p className="text-xs font-bold">{sp.title}</p>
+                              <p className="text-[14px] font-semibold">{sp.title}</p>
                               <p
-                                className={`text-[11px] mt-0.5 ${
-                                  deliverySpeed === sp.id ? 'text-slate-300' : 'text-slate-500'
+                                className={`text-[12px] font-normal mt-0.5 ${
+                                  deliverySpeed === sp.id ? 'text-slate-200' : 'text-slate-600'
                                 }`}
                               >
                                 {sp.desc}
@@ -1253,18 +1253,18 @@ function BookShipmentContent() {
                   {step === 4 && (
                     <div className="space-y-5">
                       <div>
-                        <p className="text-xs font-mono text-[#01A039]">STEP 04 · CARGO MEASUREMENTS</p>
-                        <h2 className="text-xl font-bold text-[#0F1F3D] mt-0.5">
+                        <p className="text-[12px] font-medium text-[#017A2B]">Step 04 · Cargo Measurements</p>
+                        <h2 className="text-[20px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#0F1F3D] mt-1">
                           Enter Weight and Dimensions
                         </h2>
-                        <p className="text-xs text-slate-600 mt-1">
+                        <p className="text-[15px] font-normal text-slate-600 leading-[1.6] mt-1">
                           Enter approximate total weight and outer box dimensions so we calculate accurate chargeable weight.
                         </p>
                       </div>
 
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                         <div>
-                          <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          <label className="block text-[12px] font-medium text-slate-700 mb-1">
                             Total Weight (kg) *
                           </label>
                           <input
@@ -1273,11 +1273,11 @@ function BookShipmentContent() {
                             step="0.5"
                             value={weightKg}
                             onChange={(e) => setWeightKg(e.target.value)}
-                            className="w-full px-3.5 py-2.5 text-sm font-mono border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
+                            className="w-full px-3.5 py-2.5 text-[15px] font-normal tabular-nums border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          <label className="block text-[12px] font-medium text-slate-700 mb-1">
                             Length (cm) *
                           </label>
                           <input
@@ -1285,11 +1285,11 @@ function BookShipmentContent() {
                             min="1"
                             value={lengthCm}
                             onChange={(e) => setLengthCm(e.target.value)}
-                            className="w-full px-3.5 py-2.5 text-sm font-mono border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
+                            className="w-full px-3.5 py-2.5 text-[15px] font-normal tabular-nums border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          <label className="block text-[12px] font-medium text-slate-700 mb-1">
                             Width (cm) *
                           </label>
                           <input
@@ -1297,11 +1297,11 @@ function BookShipmentContent() {
                             min="1"
                             value={widthCm}
                             onChange={(e) => setWidthCm(e.target.value)}
-                            className="w-full px-3.5 py-2.5 text-sm font-mono border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
+                            className="w-full px-3.5 py-2.5 text-[15px] font-normal tabular-nums border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          <label className="block text-[12px] font-medium text-slate-700 mb-1">
                             Height (cm) *
                           </label>
                           <input
@@ -1309,27 +1309,27 @@ function BookShipmentContent() {
                             min="1"
                             value={heightCm}
                             onChange={(e) => setHeightCm(e.target.value)}
-                            className="w-full px-3.5 py-2.5 text-sm font-mono border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
+                            className="w-full px-3.5 py-2.5 text-[15px] font-normal tabular-nums border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
                           />
                         </div>
                       </div>
 
-                      <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                      <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-[12px]">
                         <div>
-                          <p className="text-slate-500">Actual Dead Weight</p>
-                          <p className="text-base font-bold font-mono text-[#0F1F3D] mt-0.5 tabular-nums">
+                          <p className="font-medium text-slate-500">Actual Dead Weight</p>
+                          <p className="text-[18px] font-semibold font-heading text-[#0F1F3D] mt-0.5 tabular-nums">
                             {weightMetrics.actual} kg
                           </p>
                         </div>
                         <div>
-                          <p className="text-slate-500">Volumetric Weight ((L×W×H)/5000)</p>
-                          <p className="text-base font-bold font-mono text-[#0F1F3D] mt-0.5 tabular-nums">
+                          <p className="font-medium text-slate-500">Volumetric Weight ((L×W×H)/5000)</p>
+                          <p className="text-[18px] font-semibold font-heading text-[#0F1F3D] mt-0.5 tabular-nums">
                             {weightMetrics.volumetric} kg
                           </p>
                         </div>
                         <div>
-                          <p className="text-slate-500">Chargeable Weight</p>
-                          <p className="text-base font-bold font-mono text-[#01A039] mt-0.5 tabular-nums">
+                          <p className="font-medium text-slate-500">Chargeable Weight</p>
+                          <p className="text-[18px] font-semibold font-heading text-[#01A039] mt-0.5 tabular-nums">
                             {weightMetrics.chargeable} kg
                           </p>
                         </div>
@@ -1341,11 +1341,11 @@ function BookShipmentContent() {
                   {step === 5 && (
                     <div className="space-y-5">
                       <div>
-                        <p className="text-xs font-mono text-[#01A039]">STEP 05 · FLEET SELECTION</p>
-                        <h2 className="text-xl font-bold text-[#0F1F3D] mt-0.5">Select Vehicle Type</h2>
-                        <p className="text-xs text-slate-600 mt-1">
+                        <p className="text-[12px] font-medium text-[#017A2B]">Step 05 · Fleet Selection</p>
+                        <h2 className="text-[20px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#0F1F3D] mt-1">Select Vehicle Type</h2>
+                        <p className="text-[15px] font-normal text-slate-600 leading-[1.6] mt-1">
                           Your chargeable cargo weight is{' '}
-                          <span className="font-mono font-bold text-[#0F1F3D]">
+                          <span className="font-semibold text-[#0F1F3D] tabular-nums">
                             {weightMetrics.chargeable} kg
                           </span>
                           . Choose an appropriately sized vehicle below.
@@ -1369,18 +1369,18 @@ function BookShipmentContent() {
                             >
                               <div>
                                 <div className="flex items-center justify-between gap-2">
-                                  <p className="text-sm font-bold text-[#0F1F3D]">{v.category}</p>
-                                  <span className="text-xs font-mono text-[#01A039] font-semibold">
+                                  <p className="text-[15px] font-semibold text-[#0F1F3D]">{v.category}</p>
+                                  <span className="text-[13px] tabular-nums text-[#01A039] font-semibold">
                                     ₹{v.baseFareInr.toLocaleString('en-IN')}+
                                   </span>
                                 </div>
-                                <p className="text-xs font-mono text-slate-600 mt-1">
+                                <p className="text-[12px] font-medium tabular-nums text-slate-600 mt-1">
                                   Max {v.capacityKg.toLocaleString('en-IN')} kg · {v.dimensionsFt}
                                 </p>
-                                <p className="text-[11px] text-slate-500 mt-1.5">{v.idealFor}</p>
+                                <p className="text-[12px] font-normal text-slate-600 leading-[1.5] mt-1.5">{v.idealFor}</p>
                               </div>
                               {overCapacity && (
-                                <p className="text-[11px] text-red-700 bg-red-50 border border-red-200 px-2 py-1 rounded mt-2">
+                                <p className="text-[12px] font-medium text-red-700 bg-red-50 border border-red-200 px-2.5 py-1 rounded mt-2">
                                   Exceeds single-unit capacity ({v.capacityKg} kg)
                                 </p>
                               )}
@@ -1395,17 +1395,17 @@ function BookShipmentContent() {
                   {step === 6 && (
                     <div className="space-y-5">
                       <div>
-                        <p className="text-xs font-mono text-[#01A039]">STEP 06 · DISPATCH SCHEDULE</p>
-                        <h2 className="text-xl font-bold text-[#0F1F3D] mt-0.5">
+                        <p className="text-[12px] font-medium text-[#017A2B]">Step 06 · Dispatch Schedule</p>
+                        <h2 className="text-[20px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#0F1F3D] mt-1">
                           Choose Pickup Date &amp; Protection Options
                         </h2>
-                        <p className="text-xs text-slate-600 mt-1">
+                        <p className="text-[15px] font-normal text-slate-600 leading-[1.6] mt-1">
                           Select your pickup date and optional transit insurance, Cash on Delivery, or e-Waybill attachment.
                         </p>
                       </div>
 
                       <div className="space-y-3">
-                        <label className="block text-xs font-semibold text-slate-700">
+                        <label className="block text-[12px] font-medium text-slate-700">
                           Preferred Pickup Date *
                         </label>
                         <div className="flex flex-wrap items-center gap-2.5">
@@ -1414,7 +1414,7 @@ function BookShipmentContent() {
                             value={pickupDate}
                             min={getFutureDateIso(0)}
                             onChange={(e) => setPickupDate(e.target.value)}
-                            className="px-3.5 py-2.5 text-sm font-mono border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
+                            className="px-3.5 py-2.5 text-[15px] font-normal tabular-nums border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
                           />
                           {[
                             { label: 'Tomorrow', days: 1 },
@@ -1427,7 +1427,7 @@ function BookShipmentContent() {
                                 key={preset.label}
                                 type="button"
                                 onClick={() => setPickupDate(val)}
-                                className={`px-3 py-2 text-xs font-medium rounded-xl border ${
+                                className={`px-3 py-2 text-[13px] font-medium rounded-xl border ${
                                   pickupDate === val
                                     ? 'border-[#0F1F3D] bg-[#0F1F3D] text-white'
                                     : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
@@ -1449,8 +1449,8 @@ function BookShipmentContent() {
                             className="mt-1 rounded border-slate-300 accent-[#01A039]"
                           />
                           <div>
-                            <p className="text-xs font-bold text-[#0F1F3D]">Transit Cargo Insurance (+1.5%)</p>
-                            <p className="text-[11px] text-slate-600 mt-0.5">
+                            <p className="text-[14px] font-semibold text-[#0F1F3D]">Transit Cargo Insurance (+1.5%)</p>
+                            <p className="text-[12px] font-normal text-slate-600 leading-[1.5] mt-0.5">
                               Recommended protection against transit loss or accidental damage.
                             </p>
                           </div>
@@ -1464,8 +1464,8 @@ function BookShipmentContent() {
                             className="mt-1 rounded border-slate-300 accent-[#01A039]"
                           />
                           <div>
-                            <p className="text-xs font-bold text-[#0F1F3D]">Cash on Delivery (+₹75)</p>
-                            <p className="text-[11px] text-slate-600 mt-0.5">
+                            <p className="text-[14px] font-semibold text-[#0F1F3D]">Cash on Delivery (+₹75)</p>
+                            <p className="text-[12px] font-normal text-slate-600 leading-[1.5] mt-0.5">
                               Subject to destination PIN code COD eligibility.
                             </p>
                           </div>
@@ -1473,11 +1473,11 @@ function BookShipmentContent() {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="block text-xs font-semibold text-slate-700">
+                        <label className="block text-[12px] font-medium text-slate-700">
                           Attach e-Waybill / Commercial Invoice (Optional PDF/Image)
                         </label>
                         <div className="flex flex-wrap items-center gap-3">
-                          <label className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] text-xs font-semibold border border-slate-300 rounded-xl bg-slate-50 hover:bg-slate-100 cursor-pointer text-[#0F1F3D]">
+                          <label className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] text-[14px] font-semibold border border-slate-300 rounded-xl bg-slate-50 hover:bg-slate-100 cursor-pointer text-[#0F1F3D]">
                             <FileText className="w-4 h-4 text-[#01A039]" />
                             Upload Document
                             <input
@@ -1487,7 +1487,7 @@ function BookShipmentContent() {
                               onChange={(e) => setDocumentName(e.target.files?.[0]?.name || '')}
                             />
                           </label>
-                          <span className="text-xs font-mono text-slate-500">
+                          <span className="text-[12px] font-medium text-slate-500">
                             {documentName || 'Optional — no file attached'}
                           </span>
                         </div>
@@ -1499,16 +1499,16 @@ function BookShipmentContent() {
                   {step === 7 && (
                     <div className="space-y-5">
                       <div>
-                        <p className="text-xs font-mono text-[#01A039]">STEP 07 · SENDER &amp; RECEIVER</p>
-                        <h2 className="text-xl font-bold text-[#0F1F3D] mt-0.5">Enter Contact Details</h2>
-                        <p className="text-xs text-slate-600 mt-1">
+                        <p className="text-[12px] font-medium text-[#017A2B]">Step 07 · Sender &amp; Receiver</p>
+                        <h2 className="text-[20px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#0F1F3D] mt-1">Enter Contact Details</h2>
+                        <p className="text-[15px] font-normal text-slate-600 leading-[1.6] mt-1">
                           Used for pickup coordination, delivery verification, and your GST invoice.
                         </p>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                          <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          <label className="block text-[12px] font-medium text-slate-700 mb-1">
                             Sender Full Name *
                           </label>
                           <input
@@ -1516,11 +1516,11 @@ function BookShipmentContent() {
                             value={senderName}
                             onChange={(e) => setSenderName(e.target.value)}
                             placeholder="Sender name"
-                            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
+                            className="w-full px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          <label className="block text-[12px] font-medium text-slate-700 mb-1">
                             Sender Mobile *
                           </label>
                           <input
@@ -1528,11 +1528,11 @@ function BookShipmentContent() {
                             value={senderPhone}
                             onChange={(e) => setSenderPhone(e.target.value)}
                             placeholder="10-digit mobile"
-                            className="w-full px-3.5 py-2.5 text-sm font-mono border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
+                            className="w-full px-3.5 py-2.5 text-[15px] font-normal tabular-nums border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          <label className="block text-[12px] font-medium text-slate-700 mb-1">
                             Email (for GST Invoice) *
                           </label>
                           <input
@@ -1540,14 +1540,14 @@ function BookShipmentContent() {
                             value={customerEmail}
                             onChange={(e) => setCustomerEmail(e.target.value)}
                             placeholder="you@company.com"
-                            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
+                            className="w-full px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
                           />
                         </div>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          <label className="block text-[12px] font-medium text-slate-700 mb-1">
                             Receiver Full Name *
                           </label>
                           <input
@@ -1555,11 +1555,11 @@ function BookShipmentContent() {
                             value={receiverName}
                             onChange={(e) => setReceiverName(e.target.value)}
                             placeholder="Receiver name"
-                            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
+                            className="w-full px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          <label className="block text-[12px] font-medium text-slate-700 mb-1">
                             Receiver Mobile *
                           </label>
                           <input
@@ -1567,7 +1567,7 @@ function BookShipmentContent() {
                             value={receiverPhone}
                             onChange={(e) => setReceiverPhone(e.target.value)}
                             placeholder="10-digit mobile"
-                            className="w-full px-3.5 py-2.5 text-sm font-mono border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
+                            className="w-full px-3.5 py-2.5 text-[15px] font-normal tabular-nums border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
                           />
                         </div>
                       </div>
@@ -1579,8 +1579,8 @@ function BookShipmentContent() {
                     <div className="space-y-6">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <p className="text-xs font-mono text-[#01A039]">STEP 08 · REVIEW &amp; CONFIRM</p>
-                          <h2 className="text-xl font-bold text-[#0F1F3D] mt-0.5">
+                          <p className="text-[12px] font-medium text-[#017A2B]">Step 08 · Review &amp; Confirm</p>
+                          <h2 className="text-[20px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#0F1F3D] mt-1">
                             Price Estimate &amp; Confirm Booking
                           </h2>
                         </div>
@@ -1588,17 +1588,17 @@ function BookShipmentContent() {
                           type="button"
                           onClick={() => calculateTransparentQuote()}
                           disabled={quoteLoading}
-                          className="text-xs font-semibold text-[#0F1F3D] border border-slate-300 px-3 py-2 rounded-lg hover:bg-slate-50"
+                          className="text-[13px] font-semibold text-[#0F1F3D] border border-slate-300 px-3 py-2 rounded-lg hover:bg-slate-50"
                         >
                           {quoteLoading ? 'Recalculating...' : 'Refresh Estimate'}
                         </button>
                       </div>
 
                       {/* Review Summary */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-slate-50 border border-slate-200 rounded-xl p-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px] bg-slate-50 border border-slate-200 rounded-xl p-4">
                         <div className="space-y-1">
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-[#0F1F3D]">Route &amp; Schedule</span>
+                            <span className="font-semibold text-[#0F1F3D]">Route &amp; Schedule</span>
                             <button
                               type="button"
                               onClick={() => setStep(1)}
@@ -1607,18 +1607,18 @@ function BookShipmentContent() {
                               Edit
                             </button>
                           </div>
-                          <p className="text-slate-700">
+                          <p className="text-slate-700 font-normal">
                             From: {pickupCity}, {pickupState} ({pickupPincode})
                           </p>
-                          <p className="text-slate-700">
+                          <p className="text-slate-700 font-normal">
                             To: {deliveryCity}, {deliveryState} ({deliveryPincode})
                           </p>
-                          <p className="text-slate-500">Pickup Date: {pickupDate}</p>
+                          <p className="text-slate-500 font-normal tabular-nums">Pickup Date: {pickupDate}</p>
                         </div>
 
                         <div className="space-y-1">
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-[#0F1F3D]">Cargo &amp; Fleet</span>
+                            <span className="font-semibold text-[#0F1F3D]">Cargo &amp; Fleet</span>
                             <button
                               type="button"
                               onClick={() => setStep(5)}
@@ -1627,13 +1627,13 @@ function BookShipmentContent() {
                               Edit
                             </button>
                           </div>
-                          <p className="text-slate-700">
+                          <p className="text-slate-700 font-normal">
                             Service: {shipmentType} ({deliverySpeed.replace('_', ' ')})
                           </p>
-                          <p className="text-slate-700">
+                          <p className="text-slate-700 font-normal">
                             Vehicle: {vehicleCategory} · Chargeable: {weightMetrics.chargeable} kg
                           </p>
-                          <p className="text-slate-500">
+                          <p className="text-slate-500 font-normal">
                             Contacts: {senderName} → {receiverName}
                           </p>
                         </div>
@@ -1650,38 +1650,38 @@ function BookShipmentContent() {
                       ) : quote ? (
                         <div className="border border-slate-200 rounded-xl p-5 space-y-4">
                           <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-                            <h3 className="text-base font-bold text-[#0F1F3D]">Itemized Price Breakdown</h3>
+                            <h3 className="text-[18px] font-semibold text-[#0F1F3D]">Itemized Price Breakdown</h3>
                             {quoteMeta && (
-                              <span className="text-xs font-mono text-[#01A039]">
+                              <span className="text-[12px] font-medium text-[#01A039] tabular-nums">
                                 Est. Transit: {quoteMeta.estimatedTransitDays === 0 ? 'Same Day' : `${quoteMeta.estimatedTransitDays} Day(s)`}
                               </span>
                             )}
                           </div>
 
-                          <dl className="space-y-2 text-sm">
+                          <dl className="space-y-2 text-[14px]">
                             <div className="flex justify-between">
                               <dt className="text-slate-600">Base Vehicle Fare ({vehicleCategory})</dt>
-                              <dd className="font-mono tabular-nums">₹{quote.baseChargeInr.toLocaleString('en-IN')}</dd>
+                              <dd className="font-medium tabular-nums">₹{quote.baseChargeInr.toLocaleString('en-IN')}</dd>
                             </div>
                             <div className="flex justify-between">
                               <dt className="text-slate-600">Route Distance ({quote.distanceKm} km)</dt>
-                              <dd className="font-mono tabular-nums">₹{quote.distanceChargeInr.toLocaleString('en-IN')}</dd>
+                              <dd className="font-medium tabular-nums">₹{quote.distanceChargeInr.toLocaleString('en-IN')}</dd>
                             </div>
                             <div className="flex justify-between">
                               <dt className="text-slate-600">Chargeable Weight ({quote.chargeableWeightKg} kg)</dt>
-                              <dd className="font-mono tabular-nums">₹{quote.weightChargeInr.toLocaleString('en-IN')}</dd>
+                              <dd className="font-medium tabular-nums">₹{quote.weightChargeInr.toLocaleString('en-IN')}</dd>
                             </div>
                             <div className="flex justify-between">
                               <dt className="text-slate-600">Speed / Insurance / COD</dt>
-                              <dd className="font-mono tabular-nums">₹{quote.addonsChargeInr.toLocaleString('en-IN')}</dd>
+                              <dd className="font-medium tabular-nums">₹{quote.addonsChargeInr.toLocaleString('en-IN')}</dd>
                             </div>
                             <div className="flex justify-between">
                               <dt className="text-slate-600">GST (18%)</dt>
-                              <dd className="font-mono tabular-nums">₹{quote.gstInr.toLocaleString('en-IN')}</dd>
+                              <dd className="font-medium tabular-nums">₹{quote.gstInr.toLocaleString('en-IN')}</dd>
                             </div>
-                            <div className="flex justify-between pt-3 border-t border-slate-200 text-lg font-bold text-[#0F1F3D]">
+                            <div className="flex justify-between pt-3 border-t border-slate-200 text-[18px] font-semibold text-[#0F1F3D]">
                               <dt>Total Payable (Incl. GST)</dt>
-                              <dd className="font-mono tabular-nums text-[#01A039]">
+                              <dd className="font-heading font-bold tabular-nums text-[#01A039]">
                                 ₹{quote.totalAmountInr.toLocaleString('en-IN')}
                               </dd>
                             </div>
@@ -1694,7 +1694,7 @@ function BookShipmentContent() {
               </AnimatePresence>
 
               {error && (
-                <div className="mt-5 flex items-start gap-2 text-xs text-red-700 bg-red-50 border border-red-200 p-3 rounded-xl">
+                <div className="mt-5 flex items-start gap-2 text-[13px] text-red-700 bg-red-50 border border-red-200 p-3 rounded-xl">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{error}</span>
                 </div>
@@ -1706,7 +1706,7 @@ function BookShipmentContent() {
                   <button
                     type="button"
                     onClick={handlePrevStep}
-                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] text-sm font-semibold text-[#0F1F3D] border border-slate-300 rounded-xl hover:bg-slate-50"
+                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] text-[14px] sm:text-[15px] font-semibold text-[#0F1F3D] border border-slate-300 rounded-xl hover:bg-slate-50"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     Back
@@ -1719,7 +1719,7 @@ function BookShipmentContent() {
                   <button
                     type="button"
                     onClick={handleNextStep}
-                    className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] text-sm font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl transition-colors"
                   >
                     Continue
                     <ArrowRight className="w-4 h-4" />
@@ -1729,7 +1729,7 @@ function BookShipmentContent() {
                     type="button"
                     disabled={bookingLoading || quoteLoading}
                     onClick={handleConfirmBooking}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] text-sm font-semibold text-white bg-[#01A039] hover:bg-[#01822E] disabled:opacity-60 rounded-xl transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] disabled:opacity-60 rounded-xl transition-colors"
                   >
                     {bookingLoading ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -1752,7 +1752,7 @@ export default function BookShipmentPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-5xl mx-auto px-4 py-16 text-sm text-slate-500">
+        <div className="max-w-5xl mx-auto px-4 py-16 text-[15px] font-normal text-slate-500">
           Loading step-by-step booking wizard...
         </div>
       }

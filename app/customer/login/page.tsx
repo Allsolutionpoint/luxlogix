@@ -128,19 +128,19 @@ export default function CustomerLoginPage() {
       <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
         <div className="space-y-3">
           <LuxLogixMark compact />
-          <div className="space-y-1">
-            <p className="text-xs font-mono font-bold text-[#017A2B]">LUXLOGIX CUSTOMER PORTAL</p>
-            <h1 className="text-2xl font-bold text-[#0F1F3D]">
+          <div className="space-y-1.5">
+            <p className="text-[12px] font-medium text-[#017A2B]">LuxLogix Customer Portal</p>
+            <h1 className="text-[24px] sm:text-[28px] font-bold tracking-[-0.02em] leading-[1.2] text-[#0F1F3D]">
               {mode === 'login' ? 'Customer Sign In' : mode === 'register' ? 'Create Customer Account' : 'Reset Password'}
             </h1>
-            <p className="text-xs text-slate-600">
+            <p className="text-[15px] font-normal text-slate-600 leading-[1.6]">
               Access your bookings, GST invoices, saved pickup addresses, and live shipment alerts.
             </p>
           </div>
         </div>
 
         {/* Mode Switcher */}
-        <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-lg text-xs font-medium">
+        <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-lg text-[13px] font-medium">
           <button
             type="button"
             onClick={() => { setMode('login'); setError(''); setInfo(''); }}
@@ -168,12 +168,12 @@ export default function CustomerLoginPage() {
           type="button"
           onClick={handleGoogle}
           disabled={loading}
-          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#0F1F3D] bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors"
+          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-[14px] sm:text-[15px] font-semibold text-[#0F1F3D] bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors"
         >
           Continue with Google
         </button>
 
-        <div className="relative flex items-center text-xs text-slate-400">
+        <div className="relative flex items-center text-[12px] font-medium text-slate-400">
           <span className="flex-1 border-t border-slate-200" />
           <span className="px-3">or use email</span>
           <span className="flex-1 border-t border-slate-200" />
@@ -182,11 +182,11 @@ export default function CustomerLoginPage() {
         <form onSubmit={handleSubmit} className="space-y-3.5">
           {mode === 'register' && (
             <>
-              <input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Full Name" className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg" />
-              <input type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Mobile Number" className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg" />
+              <input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Full Name" className="w-full px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-lg" />
+              <input type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Mobile Number" className="w-full px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-lg" />
               <div className="grid grid-cols-2 gap-2.5">
-                <input type="text" value={companyName} onChange={(e) => setCompanyName(e.target.value)} placeholder="Company (Optional)" className="px-3 py-2 text-sm border border-slate-300 rounded-lg" />
-                <input type="text" value={gstNumber} onChange={(e) => setGstNumber(e.target.value.toUpperCase())} placeholder="GSTIN (Optional)" className="px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg" />
+                <input type="text" value={companyName} onChange={(e) => setCompanyName(e.target.value)} placeholder="Company (Optional)" className="px-3 py-2 text-[15px] font-normal border border-slate-300 rounded-lg" />
+                <input type="text" value={gstNumber} onChange={(e) => setGstNumber(e.target.value.toUpperCase())} placeholder="GSTIN (Optional)" className="px-3 py-2 text-[15px] font-normal tabular-nums border border-slate-300 rounded-lg" />
               </div>
             </>
           )}
@@ -197,7 +197,7 @@ export default function CustomerLoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Email Address"
-            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg"
+            className="w-full px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-lg"
           />
 
           {mode !== 'forgot' && (
@@ -207,7 +207,7 @@ export default function CustomerLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Password (min 6 chars)"
-              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg"
+              className="w-full px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-lg"
             />
           )}
 
@@ -219,7 +219,7 @@ export default function CustomerLoginPage() {
                 value={resetCode}
                 onChange={(e) => setResetCode(e.target.value)}
                 placeholder="6-Digit Reset Code"
-                className="w-full px-3.5 py-2.5 text-sm font-mono border border-slate-300 rounded-lg"
+                className="w-full px-3.5 py-2.5 text-[15px] font-normal tabular-nums border border-slate-300 rounded-lg"
               />
               <input
                 type="password"
@@ -227,18 +227,18 @@ export default function CustomerLoginPage() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="New Password (min 6 chars)"
-                className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg"
+                className="w-full px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-lg"
               />
             </>
           )}
 
-          {error && <p className="text-xs text-red-700 bg-red-50 border border-red-200 p-2.5 rounded-lg">{error}</p>}
-          {info && <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg">{info}</p>}
+          {error && <p className="text-[12px] font-medium text-red-700 bg-red-50 border border-red-200 p-2.5 rounded-lg">{error}</p>}
+          {info && <p className="text-[12px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg">{info}</p>}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[44px] text-sm font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[44px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
           >
             {loading ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -259,7 +259,7 @@ export default function CustomerLoginPage() {
           </button>
         </form>
 
-        <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+        <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-[12px] font-medium text-slate-600">
           <Link href="/driver/login" className="hover:text-[#017A2B] inline-flex items-center gap-1">
             Driver Portal <ArrowRight className="w-3 h-3" />
           </Link>

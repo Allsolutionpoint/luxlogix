@@ -109,12 +109,12 @@ export function LiveRouteMap({
       <div className="rounded-xl border border-slate-200 bg-slate-50 p-6 flex flex-col justify-between h-80">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold text-[#0F1F3D]">Route & GPS Telemetry Panel</p>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-[15px] font-semibold text-[#0F1F3D]">Route &amp; GPS Telemetry Panel</p>
+            <p className="text-[12px] font-medium text-slate-500 mt-1">
               {pickupCity} → {deliveryCity}
             </p>
           </div>
-          <span className="text-xs font-mono text-slate-600">
+          <span className="text-[12px] font-medium text-slate-600">
             {hasValidLiveDriverGps ? 'LIVE GPS VERIFIED' : 'HUB CORRIDOR VIEW'}
           </span>
         </div>
@@ -123,17 +123,17 @@ export function LiveRouteMap({
           <div className="w-11 h-11 rounded-lg bg-[#0F1F3D] text-white flex items-center justify-center mb-3">
             <Navigation className="w-5 h-5 text-[#4ADE80]" />
           </div>
-          <p className="text-sm font-medium text-[#0F1F3D]">
+          <p className="text-[15px] font-medium text-[#0F1F3D]">
             {hasValidLiveDriverGps
               ? `Verified Driver Coordinates: ${driverGps!.lat!.toFixed(4)}, ${driverGps!.lng!.toFixed(4)}`
               : 'Live vehicle GPS coordinates are not currently active for this shipment.'}
           </p>
-          <p className="text-xs text-slate-500 mt-1.5">
-            Configure <code className="font-mono text-slate-700">NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code> to render the interactive Google Map canvas.
+          <p className="text-[12px] font-normal text-slate-500 mt-1.5">
+            Configure <code className="text-slate-700 font-medium">NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code> to render the interactive Google Map canvas.
           </p>
         </div>
 
-        <div className="flex items-center justify-between text-xs text-slate-500 border-t border-slate-200 pt-3">
+        <div className="flex items-center justify-between text-[12px] font-medium text-slate-500 border-t border-slate-200 pt-3">
           <span>Origin: {pickupCity}</span>
           <span>Destination: {deliveryCity}</span>
         </div>
@@ -144,15 +144,15 @@ export function LiveRouteMap({
   return (
     <div className="rounded-xl overflow-hidden border border-slate-200 bg-white">
       <div className="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
-        <div className="flex items-center gap-2 text-sm font-semibold text-[#0F1F3D]">
+        <div className="flex items-center gap-2 text-[15px] font-semibold text-[#0F1F3D]">
           <MapPin className="w-4 h-4 text-[#01A039]" />
           <span>
             {pickupCity} to {deliveryCity}
           </span>
         </div>
-        <div className="flex items-center gap-3 text-xs text-slate-600">
+        <div className="flex items-center gap-3 text-[12px] font-medium text-slate-600">
           {hasValidLiveDriverGps ? (
-            <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700">
+            <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700 tabular-nums">
               <Truck className="w-3.5 h-3.5" />
               Driver GPS Active ({driverGps!.lat!.toFixed(3)}, {driverGps!.lng!.toFixed(3)})
             </span>

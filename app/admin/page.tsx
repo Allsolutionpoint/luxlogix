@@ -417,13 +417,13 @@ export default function AdminDashboardPage() {
     return (
       <div className="max-w-lg mx-auto my-20 p-8 border border-slate-200 rounded-2xl bg-white text-center space-y-4">
         <ShieldCheck className="w-10 h-10 text-[#0F1F3D] mx-auto" />
-        <h1 className="text-xl font-bold text-[#0F1F3D]">Administrator Authorization Required</h1>
-        <p className="text-sm text-slate-600">
+        <h1 className="text-[20px] sm:text-[24px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Administrator Authorization Required</h1>
+        <p className="text-[15px] leading-[1.6] text-slate-600">
           Sign in with an authorized administrator account or control-tower passcode to manage fleet dispatch, driver KYC, tariffs, and refunds.
         </p>
         <Link
           href="/admin/login"
-          className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#0F1F3D] hover:bg-[#01A039] rounded-lg transition-colors"
+          className="inline-flex items-center justify-center px-5 py-2.5 text-[14px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#01A039] rounded-lg transition-colors"
         >
           Go to Admin Login
         </Link>
@@ -437,16 +437,16 @@ export default function AdminDashboardPage() {
         {/* Top Control Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
           <div>
-            <p className="text-xs font-mono font-bold text-[#017A2B]">LUXLOGIX PAN-INDIA CONTROL TOWER</p>
-            <h1 className="text-2xl font-bold text-[#0F1F3D]">Operations &amp; Fleet Administration</h1>
-            <p className="text-xs text-slate-500 mt-0.5">Signed in as {user.name} ({user.email})</p>
+            <p className="text-[12px] font-medium text-[#017A2B]">LuxLogix Pan-India Control Tower</p>
+            <h1 className="text-[24px] sm:text-[32px] font-bold tracking-[-0.02em] leading-[1.12] text-[#0F1F3D] mt-1">Operations &amp; Fleet Administration</h1>
+            <p className="text-[13px] text-slate-600 mt-1">Signed in as {user.name} ({user.email})</p>
           </div>
           <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={loadConsole}
               disabled={loading || actionBusy}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0F1F3D] border border-slate-300 rounded-lg hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-semibold text-[#0F1F3D] border border-slate-300 rounded-lg hover:bg-slate-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               Refresh Data
@@ -454,7 +454,7 @@ export default function AdminDashboardPage() {
             <button
               type="button"
               onClick={signOut}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-red-700 border border-red-200 bg-red-50 rounded-lg hover:bg-red-100"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-semibold text-red-700 border border-red-200 bg-red-50 rounded-lg hover:bg-red-100"
             >
               <LogOut className="w-3.5 h-3.5" />
               Sign Out
@@ -463,13 +463,13 @@ export default function AdminDashboardPage() {
         </div>
 
         {feedback && (
-          <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium px-4 py-3 rounded-xl flex items-center gap-2">
+          <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-[13px] font-medium px-4 py-3 rounded-xl flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
             <span>{feedback}</span>
           </div>
         )}
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 text-xs font-medium px-4 py-3 rounded-xl flex items-center gap-2">
+          <div className="bg-red-50 border border-red-200 text-red-700 text-[13px] font-medium px-4 py-3 rounded-xl flex items-center gap-2">
             <XCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -489,8 +489,8 @@ export default function AdminDashboardPage() {
               { label: 'Drivers', value: kpis.registeredDrivers.toLocaleString('en-IN') },
             ].map((kpi) => (
               <div key={kpi.label} className="bg-white border border-slate-200 rounded-xl p-3.5">
-                <p className="text-[11px] font-medium text-slate-500 truncate">{kpi.label}</p>
-                <p className="text-lg font-bold text-[#0F1F3D] mt-1 tabular-nums">{kpi.value}</p>
+                <p className="text-[12px] font-medium text-slate-600 truncate">{kpi.label}</p>
+                <p className="font-heading text-[18px] sm:text-[20px] font-bold text-[#0F1F3D] mt-1 tabular-nums">{kpi.value}</p>
               </div>
             ))}
           </div>
@@ -501,18 +501,18 @@ export default function AdminDashboardPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2">
               <BarChart3 className="w-4 h-4 text-[#01A039]" />
-              <h2 className="text-sm font-bold text-[#0F1F3D]">Live Shipment Pipeline Breakdown</h2>
+              <h2 className="text-[16px] font-semibold text-[#0F1F3D]">Live Shipment Pipeline Breakdown</h2>
             </div>
-            <span className="text-xs font-mono text-slate-500 tabular-nums">
+            <span className="text-[12px] font-medium text-slate-500 tabular-nums">
               {statusSummary.total} total consignments in database
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
             {statusSummary.items.map((item) => (
               <div key={item.label} className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex items-center justify-between text-[12px]">
                   <span className="text-slate-600 font-medium">{item.label}</span>
-                  <span className="font-mono font-semibold text-[#0F1F3D] tabular-nums">
+                  <span className="font-semibold text-[#0F1F3D] tabular-nums">
                     {item.count} ({item.pct}%)
                   </span>
                 </div>
@@ -544,7 +544,7 @@ export default function AdminDashboardPage() {
                 key={t.id}
                 type="button"
                 onClick={() => setTab(t.id)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] font-semibold transition-colors whitespace-nowrap ${
                   tab === t.id ? 'bg-[#0F1F3D] text-white' : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
@@ -559,7 +559,7 @@ export default function AdminDashboardPage() {
         {tab === 'orders' && (
           <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-              <h2 className="text-base font-bold text-[#0F1F3D]">Orders, Driver Assignment &amp; Milestone Control</h2>
+              <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Orders, Driver Assignment &amp; Milestone Control</h2>
               <div className="flex flex-wrap items-center gap-2">
                 <div className="relative">
                   <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
@@ -600,7 +600,7 @@ export default function AdminDashboardPage() {
             </div>
 
             {filteredShipments.length === 0 ? (
-              <p className="text-sm text-slate-500 py-8 text-center">No shipments match your current filters.</p>
+              <p className="text-[15px] text-slate-500 py-8 text-center">No shipments match your current filters.</p>
             ) : (
               <div className="space-y-3">
                 {filteredShipments.map((s) => (
@@ -608,20 +608,20 @@ export default function AdminDashboardPage() {
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <Link href={`/track?id=${s.trackingId}`} className="font-mono text-sm font-bold text-[#0F1F3D] hover:underline">
+                          <Link href={`/track?id=${s.trackingId}`} className="text-[15px] font-semibold tabular-nums text-[#0F1F3D] hover:underline">
                             {s.trackingId}
                           </Link>
-                          <span className="text-xs font-mono font-semibold text-[#017A2B]">{s.status.replace(/_/g, ' ').toUpperCase()}</span>
-                          <span className="text-xs text-slate-500">· {s.serviceType} · {s.vehicleCategory}</span>
+                          <span className="text-[12px] font-semibold capitalize text-[#017A2B]">{s.status.replace(/_/g, ' ')}</span>
+                          <span className="text-[12px] text-slate-500">· {s.serviceType} · {s.vehicleCategory}</span>
                         </div>
-                        <p className="text-xs text-slate-600 mt-1">
+                        <p className="text-[13px] text-slate-600 mt-1">
                           {s.pickupCity} ({s.pickupPincode}) → {s.deliveryCity} ({s.deliveryPincode}) · {s.weightKg} kg · Sender: {s.senderName} ({s.senderPhone})
                         </p>
                       </div>
                       <div className="text-left md:text-right">
-                        <p className="text-sm font-bold text-[#0F1F3D] tabular-nums">₹{s.totalAmountInr.toLocaleString('en-IN')}</p>
-                        <p className="text-[11px] font-mono text-slate-500 uppercase">
-                          {s.paymentMethod} · {s.paymentStatus}
+                        <p className="font-heading text-[16px] font-bold text-[#0F1F3D] tabular-nums">₹{s.totalAmountInr.toLocaleString('en-IN')}</p>
+                        <p className="text-[12px] text-slate-500 capitalize">
+                          {s.paymentMethod.toUpperCase()} · {s.paymentStatus.replace(/_/g, ' ')}
                         </p>
                       </div>
                     </div>
@@ -722,21 +722,21 @@ export default function AdminDashboardPage() {
         {/* TAB 2: DRIVER KYC & APPROVAL */}
         {tab === 'drivers' && (
           <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
-            <h2 className="text-base font-bold text-[#0F1F3D]">Registered Drivers &amp; KYC Verification</h2>
+            <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Registered Drivers &amp; KYC Verification</h2>
             {drivers.length === 0 ? (
-              <p className="text-sm text-slate-500 py-8 text-center">No driver applications submitted yet.</p>
+              <p className="text-[15px] text-slate-500 py-8 text-center">No driver applications submitted yet.</p>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {drivers.map((d) => (
                   <div key={d.id} className="border border-slate-200 rounded-xl p-4 space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <h3 className="text-sm font-bold text-[#0F1F3D]">{d.fullName}</h3>
-                        <p className="text-xs text-slate-600">{d.city}, {d.state} · {d.mobile}</p>
-                        <p className="text-xs text-slate-500">{d.email}</p>
+                        <h3 className="text-[16px] font-semibold text-[#0F1F3D]">{d.fullName}</h3>
+                        <p className="text-[13px] text-slate-600">{d.city}, {d.state} · {d.mobile}</p>
+                        <p className="text-[12px] text-slate-500">{d.email}</p>
                       </div>
                       <span
-                        className={`text-xs font-mono font-semibold uppercase ${
+                        className={`text-[12px] font-semibold uppercase ${
                           d.verificationStatus === 'approved'
                             ? 'text-emerald-700'
                             : d.verificationStatus === 'rejected'
@@ -747,7 +747,7 @@ export default function AdminDashboardPage() {
                         {d.verificationStatus}
                       </span>
                     </div>
-                    <div className="text-xs text-slate-700 bg-slate-50 rounded-lg p-3 space-y-1 font-mono">
+                    <div className="text-[13px] text-slate-700 bg-slate-50 rounded-lg p-3 space-y-1 tabular-nums">
                       <p>Vehicle: {d.vehicleType} ({d.vehicleRegNumber})</p>
                       <p>Licence: {d.licenceNumber}</p>
                       <p>ID Ref: {d.idDocumentRef || 'Not supplied'}</p>
@@ -763,7 +763,7 @@ export default function AdminDashboardPage() {
                             `${d.fullName} approved for fleet dispatch.`
                           )
                         }
-                        className="px-3.5 py-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg disabled:opacity-40"
+                        className="px-3.5 py-1.5 text-[13px] font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg disabled:opacity-40"
                       >
                         Approve Driver
                       </button>
@@ -776,7 +776,7 @@ export default function AdminDashboardPage() {
                             `${d.fullName} marked as rejected.`
                           )
                         }
-                        className="px-3.5 py-1.5 text-xs font-semibold text-red-700 border border-red-200 bg-red-50 hover:bg-red-100 rounded-lg disabled:opacity-40"
+                        className="px-3.5 py-1.5 text-[13px] font-semibold text-red-700 border border-red-200 bg-red-50 hover:bg-red-100 rounded-lg disabled:opacity-40"
                       >
                         Reject
                       </button>
@@ -792,23 +792,23 @@ export default function AdminDashboardPage() {
         {tab === 'vehicles' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-8 bg-white border border-slate-200 rounded-2xl p-5 space-y-4 overflow-x-auto">
-              <h2 className="text-base font-bold text-[#0F1F3D]">Active Commercial Fleet Units ({vehicles.length})</h2>
-              <table className="w-full text-xs text-left">
+              <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Active Commercial Fleet Units ({vehicles.length})</h2>
+              <table className="w-full text-[13px] text-left">
                 <thead className="border-b border-slate-200 text-slate-500">
                   <tr>
-                    <th className="py-2 pr-3">Reg Number</th>
-                    <th className="py-2 pr-3">Category</th>
-                    <th className="py-2 pr-3">Capacity</th>
-                    <th className="py-2 pr-3">Hub City</th>
-                    <th className="py-2 pr-3">Status</th>
+                    <th className="py-2 pr-3 font-semibold">Reg Number</th>
+                    <th className="py-2 pr-3 font-semibold">Category</th>
+                    <th className="py-2 pr-3 font-semibold">Capacity</th>
+                    <th className="py-2 pr-3 font-semibold">Hub City</th>
+                    <th className="py-2 pr-3 font-semibold">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {vehicles.map((v) => (
                     <tr key={v.id}>
-                      <td className="py-2.5 pr-3 font-mono font-semibold text-[#0F1F3D]">{v.registrationNumber}</td>
+                      <td className="py-2.5 pr-3 font-semibold tabular-nums text-[#0F1F3D]">{v.registrationNumber}</td>
                       <td className="py-2.5 pr-3">{v.category}</td>
-                      <td className="py-2.5 pr-3 font-mono tabular-nums">{v.capacityKg} kg</td>
+                      <td className="py-2.5 pr-3 tabular-nums">{v.capacityKg} kg</td>
                       <td className="py-2.5 pr-3">{v.currentCity}</td>
                       <td className="py-2.5 pr-3">
                         <select
@@ -820,7 +820,7 @@ export default function AdminDashboardPage() {
                               `Vehicle ${v.registrationNumber} status updated.`
                             )
                           }
-                          className="px-2 py-1 text-xs border border-slate-300 rounded bg-white"
+                          className="px-2 py-1 text-[12px] border border-slate-300 rounded bg-white"
                         >
                           <option value="available">available</option>
                           <option value="assigned">assigned</option>
@@ -841,7 +841,7 @@ export default function AdminDashboardPage() {
               }}
               className="lg:col-span-4 bg-white border border-slate-200 rounded-2xl p-5 space-y-3 h-fit"
             >
-              <h3 className="text-sm font-bold text-[#0F1F3D] flex items-center gap-1.5">
+              <h3 className="text-[16px] font-semibold text-[#0F1F3D] flex items-center gap-1.5">
                 <Plus className="w-4 h-4 text-[#01A039]" /> Register Fleet Vehicle
               </h3>
               <input
@@ -850,7 +850,7 @@ export default function AdminDashboardPage() {
                 value={newVehicle.registrationNumber}
                 onChange={(e) => setNewVehicle((p) => ({ ...p, registrationNumber: e.target.value.toUpperCase() }))}
                 placeholder="Registration (e.g. DL01AB4590)"
-                className="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 text-[14px] tabular-nums border border-slate-300 rounded-lg"
               />
               <select
                 value={newVehicle.category}
@@ -865,7 +865,7 @@ export default function AdminDashboardPage() {
                     perKmRateInr: spec?.perKmInr ?? p.perKmRateInr,
                   }));
                 }}
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
+                className="w-full px-3 py-2 text-[14px] border border-slate-300 rounded-lg bg-white"
               >
                 {VEHICLE_CATEGORIES.map((c) => (
                   <option key={c.category} value={c.category}>{c.category}</option>
@@ -877,12 +877,12 @@ export default function AdminDashboardPage() {
                 value={newVehicle.currentCity}
                 onChange={(e) => setNewVehicle((p) => ({ ...p, currentCity: e.target.value }))}
                 placeholder="Home Hub City"
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 text-[14px] border border-slate-300 rounded-lg"
               />
               <button
                 type="submit"
                 disabled={actionBusy}
-                className="w-full py-2 text-xs font-semibold text-white bg-[#0F1F3D] hover:bg-[#01A039] rounded-lg transition-colors"
+                className="w-full py-2 text-[14px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#01A039] rounded-lg transition-colors"
               >
                 Add Fleet Unit
               </button>
@@ -895,31 +895,31 @@ export default function AdminDashboardPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-8 bg-white border border-slate-200 rounded-2xl p-5 space-y-4 overflow-x-auto">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <h2 className="text-base font-bold text-[#0F1F3D]">Pan-India Serviceable PIN Codes ({filteredAreas.length})</h2>
+                <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Pan-India Serviceable PIN Codes ({filteredAreas.length})</h2>
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Filter PIN, city, state..."
-                  className="px-3 py-1.5 text-xs border border-slate-300 rounded-lg"
+                  className="px-3 py-1.5 text-[13px] border border-slate-300 rounded-lg"
                 />
               </div>
-              <table className="w-full text-xs text-left">
+              <table className="w-full text-[13px] text-left">
                 <thead className="border-b border-slate-200 text-slate-500">
                   <tr>
-                    <th className="py-2 pr-3">PIN</th>
-                    <th className="py-2 pr-3">City / State</th>
-                    <th className="py-2 pr-3">Hub</th>
-                    <th className="py-2 pr-3">Pickup</th>
-                    <th className="py-2 pr-3">Delivery</th>
-                    <th className="py-2 pr-3">Express</th>
-                    <th className="py-2 pr-3">COD</th>
+                    <th className="py-2 pr-3 font-semibold">PIN</th>
+                    <th className="py-2 pr-3 font-semibold">City / State</th>
+                    <th className="py-2 pr-3 font-semibold">Hub</th>
+                    <th className="py-2 pr-3 font-semibold">Pickup</th>
+                    <th className="py-2 pr-3 font-semibold">Delivery</th>
+                    <th className="py-2 pr-3 font-semibold">Express</th>
+                    <th className="py-2 pr-3 font-semibold">COD</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {filteredAreas.map((a) => (
                     <tr key={a.id}>
-                      <td className="py-2 pr-3 font-mono font-semibold text-[#0F1F3D]">{a.pincode}</td>
+                      <td className="py-2 pr-3 font-semibold tabular-nums text-[#0F1F3D]">{a.pincode}</td>
                       <td className="py-2 pr-3">{a.city}, {a.state}</td>
                       <td className="py-2 pr-3 text-slate-500">{a.hubName}</td>
                       {(
@@ -947,7 +947,7 @@ export default function AdminDashboardPage() {
                                 `Updated ${a.pincode} serviceability.`
                               )
                             }
-                            className={`px-2 py-0.5 rounded font-mono text-[11px] ${
+                            className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
                               val ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-500'
                             }`}
                           >
@@ -968,7 +968,7 @@ export default function AdminDashboardPage() {
               }}
               className="lg:col-span-4 bg-white border border-slate-200 rounded-2xl p-5 space-y-3 h-fit"
             >
-              <h3 className="text-sm font-bold text-[#0F1F3D] flex items-center gap-1.5">
+              <h3 className="text-[16px] font-semibold text-[#0F1F3D] flex items-center gap-1.5">
                 <Plus className="w-4 h-4 text-[#01A039]" /> Add / Update PIN Code
               </h3>
               <input
@@ -978,7 +978,7 @@ export default function AdminDashboardPage() {
                 value={newPin.pincode}
                 onChange={(e) => setNewPin((p) => ({ ...p, pincode: e.target.value.replace(/\D/g, '') }))}
                 placeholder="6-Digit PIN Code"
-                className="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 text-[14px] tabular-nums border border-slate-300 rounded-lg"
               />
               <input
                 type="text"
@@ -986,12 +986,12 @@ export default function AdminDashboardPage() {
                 value={newPin.city}
                 onChange={(e) => setNewPin((p) => ({ ...p, city: e.target.value }))}
                 placeholder="City"
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 text-[14px] border border-slate-300 rounded-lg"
               />
               <select
                 value={newPin.state}
                 onChange={(e) => setNewPin((p) => ({ ...p, state: e.target.value }))}
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
+                className="w-full px-3 py-2 text-[14px] border border-slate-300 rounded-lg bg-white"
               >
                 {INDIAN_STATES_AND_UTS.map((st) => (
                   <option key={st} value={st}>{st}</option>
@@ -1000,7 +1000,7 @@ export default function AdminDashboardPage() {
               <select
                 value={newPin.zone}
                 onChange={(e) => setNewPin((p) => ({ ...p, zone: e.target.value }))}
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
+                className="w-full px-3 py-2 text-[14px] border border-slate-300 rounded-lg bg-white"
               >
                 {['North', 'West', 'South', 'East', 'Central', 'North-East'].map((z) => (
                   <option key={z} value={z}>{z}</option>
@@ -1011,12 +1011,12 @@ export default function AdminDashboardPage() {
                 value={newPin.hubName}
                 onChange={(e) => setNewPin((p) => ({ ...p, hubName: e.target.value }))}
                 placeholder="Hub Name (e.g. Okhla Central Hub)"
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 text-[14px] border border-slate-300 rounded-lg"
               />
               <button
                 type="submit"
                 disabled={actionBusy}
-                className="w-full py-2 text-xs font-semibold text-white bg-[#0F1F3D] hover:bg-[#01A039] rounded-lg transition-colors"
+                className="w-full py-2 text-[14px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#01A039] rounded-lg transition-colors"
               >
                 Save Service Area
               </button>
@@ -1027,8 +1027,8 @@ export default function AdminDashboardPage() {
         {/* TAB 5: PRICING RULES */}
         {tab === 'pricing' && (
           <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 overflow-x-auto">
-            <h2 className="text-base font-bold text-[#0F1F3D]">Published Rate Card &amp; Dynamic Pricing Rules</h2>
-            <table className="w-full text-xs text-left">
+            <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Published Rate Card &amp; Dynamic Pricing Rules</h2>
+            <table className="w-full text-[13px] text-left">
               <thead className="border-b border-slate-200 text-slate-500">
                 <tr>
                   <th className="py-2 pr-3">Vehicle Category</th>
@@ -1060,7 +1060,7 @@ export default function AdminDashboardPage() {
                                 [rule.id]: { ...draft, [field]: Number(e.target.value) },
                               }))
                             }
-                            className="w-20 px-2 py-1 text-xs font-mono border border-slate-300 rounded tabular-nums"
+                            className="w-20 px-2 py-1 text-[13px] border border-slate-300 rounded tabular-nums"
                           />
                         </td>
                       ))}
@@ -1074,7 +1074,7 @@ export default function AdminDashboardPage() {
                               `Saved pricing tariff for ${rule.vehicleCategory}.`
                             )
                           }
-                          className="px-3 py-1 text-xs font-semibold text-white bg-[#0F1F3D] hover:bg-[#01A039] rounded transition-colors"
+                          className="px-3 py-1 text-[12px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#01A039] rounded transition-colors"
                         >
                           Save
                         </button>
@@ -1090,29 +1090,29 @@ export default function AdminDashboardPage() {
         {/* TAB 6: PAYMENTS & REFUNDS */}
         {tab === 'payments' && (
           <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 overflow-x-auto">
-            <h2 className="text-base font-bold text-[#0F1F3D]">Payments, GST Invoices &amp; Refunds</h2>
+            <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Payments, GST Invoices &amp; Refunds</h2>
             {payments.length === 0 ? (
-              <p className="text-sm text-slate-500 py-8 text-center">No payment transactions recorded yet.</p>
+              <p className="text-[15px] text-slate-500 py-8 text-center">No payment transactions recorded yet.</p>
             ) : (
-              <table className="w-full text-xs text-left">
+              <table className="w-full text-[13px] text-left">
                 <thead className="border-b border-slate-200 text-slate-500">
                   <tr>
-                    <th className="py-2 pr-3">Invoice</th>
-                    <th className="py-2 pr-3">Tracking ID</th>
-                    <th className="py-2 pr-3">Amount</th>
-                    <th className="py-2 pr-3">Method / Gateway</th>
-                    <th className="py-2 pr-3">Status</th>
-                    <th className="py-2 pr-3">Action</th>
+                    <th className="py-2 pr-3 font-semibold">Invoice</th>
+                    <th className="py-2 pr-3 font-semibold">Tracking ID</th>
+                    <th className="py-2 pr-3 font-semibold">Amount</th>
+                    <th className="py-2 pr-3 font-semibold">Method / Gateway</th>
+                    <th className="py-2 pr-3 font-semibold">Status</th>
+                    <th className="py-2 pr-3 font-semibold">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {payments.map((p) => (
                     <tr key={p.id}>
-                      <td className="py-2.5 pr-3 font-mono font-semibold text-[#0F1F3D]">{p.invoiceNumber}</td>
-                      <td className="py-2.5 pr-3 font-mono">{p.trackingId}</td>
-                      <td className="py-2.5 pr-3 font-mono tabular-nums">₹{p.amountInr.toLocaleString('en-IN')}</td>
+                      <td className="py-2.5 pr-3 font-semibold tabular-nums text-[#0F1F3D]">{p.invoiceNumber}</td>
+                      <td className="py-2.5 pr-3 tabular-nums">{p.trackingId}</td>
+                      <td className="py-2.5 pr-3 tabular-nums font-medium">₹{p.amountInr.toLocaleString('en-IN')}</td>
                       <td className="py-2.5 pr-3">{p.method} · {p.gateway}</td>
-                      <td className="py-2.5 pr-3 font-mono uppercase">{p.status}</td>
+                      <td className="py-2.5 pr-3 uppercase text-[12px] font-medium">{p.status}</td>
                       <td className="py-2.5 pr-3">
                         {p.status === 'verified' ? (
                           <button
@@ -1124,7 +1124,7 @@ export default function AdminDashboardPage() {
                                 `Refund processed for invoice ${p.invoiceNumber}.`
                               )
                             }
-                            className="px-2.5 py-1 text-xs font-semibold text-red-700 border border-red-200 bg-red-50 rounded hover:bg-red-100"
+                            className="px-2.5 py-1 text-[12px] font-semibold text-red-700 border border-red-200 bg-red-50 rounded hover:bg-red-100"
                           >
                             Issue Refund
                           </button>
@@ -1144,20 +1144,20 @@ export default function AdminDashboardPage() {
         {tab === 'support' && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
-              <h2 className="text-base font-bold text-[#0F1F3D]">Support Tickets &amp; Complaints ({tickets.length})</h2>
+              <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Support Tickets &amp; Complaints ({tickets.length})</h2>
               {tickets.length === 0 ? (
-                <p className="text-sm text-slate-500 py-6 text-center">No customer tickets submitted yet.</p>
+                <p className="text-[15px] text-slate-500 py-6 text-center">No customer tickets submitted yet.</p>
               ) : (
                 <div className="space-y-3">
                   {tickets.map((t) => (
                     <div key={t.id} className="border border-slate-200 rounded-xl p-4 space-y-2">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-mono font-bold text-[#0F1F3D]">{t.ticketNumber} · {t.category}</span>
-                        <span className="font-mono uppercase font-semibold text-[#017A2B]">{t.status}</span>
+                      <div className="flex items-center justify-between text-[12px]">
+                        <span className="font-semibold tabular-nums text-[#0F1F3D]">{t.ticketNumber} · {t.category}</span>
+                        <span className="uppercase font-semibold text-[#017A2B]">{t.status}</span>
                       </div>
-                      <h3 className="text-sm font-semibold text-[#0F1F3D]">{t.subject}</h3>
-                      <p className="text-xs text-slate-600">{t.message}</p>
-                      <p className="text-[11px] text-slate-500">
+                      <h3 className="text-[15px] font-semibold text-[#0F1F3D]">{t.subject}</h3>
+                      <p className="text-[14px] text-slate-600 leading-[1.6]">{t.message}</p>
+                      <p className="text-[12px] text-slate-500">
                         From: {t.name} ({t.phone} · {t.email}) {t.trackingId ? `· Ref: ${t.trackingId}` : ''}
                       </p>
                       <div className="flex gap-2 pt-1">
@@ -1166,7 +1166,7 @@ export default function AdminDashboardPage() {
                           value={ticketReplyMap[t.id] ?? t.adminReply ?? ''}
                           onChange={(e) => setTicketReplyMap((prev) => ({ ...prev, [t.id]: e.target.value }))}
                           placeholder="Write resolution reply..."
-                          className="flex-1 px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg"
+                          className="flex-1 px-2.5 py-1.5 text-[13px] border border-slate-300 rounded-lg"
                         />
                         <button
                           type="button"
@@ -1182,7 +1182,7 @@ export default function AdminDashboardPage() {
                               `Ticket ${t.ticketNumber} marked resolved.`
                             )
                           }
-                          className="px-3 py-1.5 text-xs font-semibold text-white bg-[#0F1F3D] hover:bg-[#01A039] rounded-lg transition-colors"
+                          className="px-3 py-1.5 text-[13px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#01A039] rounded-lg transition-colors"
                         >
                           Resolve
                         </button>
@@ -1194,21 +1194,21 @@ export default function AdminDashboardPage() {
             </div>
 
             <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
-              <h2 className="text-base font-bold text-[#0F1F3D]">Business Partner Applications ({partners.length})</h2>
+              <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Business Partner Applications ({partners.length})</h2>
               {partners.length === 0 ? (
-                <p className="text-sm text-slate-500 py-6 text-center">No partnership inquiries yet.</p>
+                <p className="text-[15px] text-slate-500 py-6 text-center">No partnership inquiries yet.</p>
               ) : (
                 <div className="space-y-3">
                   {partners.map((p) => (
                     <div key={p.id} className="border border-slate-200 rounded-xl p-4 space-y-2">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-bold text-[#0F1F3D]">{p.companyName}</span>
-                        <span className="font-mono uppercase font-semibold text-[#017A2B]">{p.status}</span>
+                      <div className="flex items-center justify-between text-[12px]">
+                        <span className="font-semibold text-[15px] text-[#0F1F3D]">{p.companyName}</span>
+                        <span className="uppercase font-semibold text-[#017A2B]">{p.status}</span>
                       </div>
-                      <p className="text-xs text-slate-600">
+                      <p className="text-[13px] text-slate-600">
                         {p.contactName} · {p.city}, {p.state} · {p.partnershipType.replace(/_/g, ' ')} · {p.monthlyVolume}
                       </p>
-                      <p className="text-[11px] font-mono text-slate-500">{p.phone} · {p.email}</p>
+                      <p className="text-[12px] text-slate-500 tabular-nums">{p.phone} · {p.email}</p>
                       <div className="flex gap-2 pt-1">
                         <button
                           type="button"
@@ -1219,7 +1219,7 @@ export default function AdminDashboardPage() {
                               `Partner inquiry for ${p.companyName} approved.`
                             )
                           }
-                          className="px-3 py-1 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded"
+                          className="px-3 py-1 text-[12px] font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded"
                         >
                           Approve
                         </button>
@@ -1232,7 +1232,7 @@ export default function AdminDashboardPage() {
                               `Marked ${p.companyName} under review.`
                             )
                           }
-                          className="px-3 py-1 text-xs font-semibold text-slate-700 border border-slate-300 rounded"
+                          className="px-3 py-1 text-[12px] font-semibold text-slate-700 border border-slate-300 rounded"
                         >
                           Review
                         </button>
@@ -1249,14 +1249,14 @@ export default function AdminDashboardPage() {
         {tab === 'customers_logs' && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 overflow-x-auto">
-              <h2 className="text-base font-bold text-[#0F1F3D]">Registered Users ({customers.length})</h2>
-              <table className="w-full text-xs text-left">
+              <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Registered Users ({customers.length})</h2>
+              <table className="w-full text-[13px] text-left">
                 <thead className="border-b border-slate-200 text-slate-500">
                   <tr>
-                    <th className="py-2 pr-3">Name</th>
-                    <th className="py-2 pr-3">Email</th>
-                    <th className="py-2 pr-3">Role</th>
-                    <th className="py-2 pr-3">Company</th>
+                    <th className="py-2 pr-3 font-semibold">Name</th>
+                    <th className="py-2 pr-3 font-semibold">Email</th>
+                    <th className="py-2 pr-3 font-semibold">Role</th>
+                    <th className="py-2 pr-3 font-semibold">Company</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -1264,7 +1264,7 @@ export default function AdminDashboardPage() {
                     <tr key={c.id}>
                       <td className="py-2 pr-3 font-medium text-[#0F1F3D]">{c.name}</td>
                       <td className="py-2 pr-3">{c.email}</td>
-                      <td className="py-2 pr-3 font-mono uppercase">{c.role}</td>
+                      <td className="py-2 pr-3 uppercase text-[12px] font-medium">{c.role}</td>
                       <td className="py-2 pr-3 text-slate-500">{c.companyName || '—'}</td>
                     </tr>
                   ))}
@@ -1273,23 +1273,23 @@ export default function AdminDashboardPage() {
             </div>
 
             <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 overflow-x-auto">
-              <h2 className="text-base font-bold text-[#0F1F3D]">System Audit Trail ({auditLogs.length})</h2>
-              <table className="w-full text-xs text-left">
+              <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">System Audit Trail ({auditLogs.length})</h2>
+              <table className="w-full text-[13px] text-left">
                 <thead className="border-b border-slate-200 text-slate-500">
                   <tr>
-                    <th className="py-2 pr-3">Action</th>
-                    <th className="py-2 pr-3">Target</th>
-                    <th className="py-2 pr-3">Actor</th>
-                    <th className="py-2 pr-3">Time</th>
+                    <th className="py-2 pr-3 font-semibold">Action</th>
+                    <th className="py-2 pr-3 font-semibold">Target</th>
+                    <th className="py-2 pr-3 font-semibold">Actor</th>
+                    <th className="py-2 pr-3 font-semibold">Time</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {auditLogs.map((log) => (
                     <tr key={log.id}>
-                      <td className="py-2 pr-3 font-mono font-semibold text-[#0F1F3D]">{log.action}</td>
-                      <td className="py-2 pr-3 font-mono">{log.targetType}:{log.targetId}</td>
+                      <td className="py-2 pr-3 font-semibold text-[#0F1F3D]">{log.action}</td>
+                      <td className="py-2 pr-3 tabular-nums">{log.targetType}:{log.targetId}</td>
                       <td className="py-2 pr-3">{log.actorRole}</td>
-                      <td className="py-2 pr-3 text-slate-500">{new Date(log.createdAt).toLocaleString('en-IN')}</td>
+                      <td className="py-2 pr-3 text-slate-500 tabular-nums">{new Date(log.createdAt).toLocaleString('en-IN')}</td>
                     </tr>
                   ))}
                 </tbody>

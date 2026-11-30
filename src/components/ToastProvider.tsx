@@ -98,8 +98,8 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 <Info className="w-4 h-4 text-[#0F1F3D] shrink-0 mt-0.5" />
               )}
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold text-[#0F1F3D]">{t.title}</p>
-                {t.description && <p className="text-xs text-slate-600 mt-0.5">{t.description}</p>}
+                <p className="text-[14px] font-semibold text-[#0F1F3D]">{t.title}</p>
+                {t.description && <p className="text-[12px] font-normal text-slate-600 mt-0.5">{t.description}</p>}
               </div>
               <button
                 type="button"
@@ -135,10 +135,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               className="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4"
             >
               <div className="space-y-1.5">
-                <h2 id="confirm-dialog-title" className="text-lg font-bold text-[#0F1F3D]">
+                <h2 id="confirm-dialog-title" className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">
                   {confirmState.opts.title}
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-[15px] font-normal text-slate-600 leading-[1.6]">
                   {confirmState.opts.description}
                 </p>
               </div>
@@ -146,14 +146,14 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={() => handleConfirmResolve(false)}
-                  className="px-4 py-2.5 min-h-[42px] text-xs font-semibold text-[#0F1F3D] border border-slate-200 rounded-lg hover:bg-slate-50"
+                  className="px-4 py-2.5 min-h-[42px] text-[14px] font-semibold text-[#0F1F3D] border border-slate-200 rounded-lg hover:bg-slate-50"
                 >
                   {confirmState.opts.cancelLabel || 'Keep Order'}
                 </button>
                 <button
                   type="button"
                   onClick={() => handleConfirmResolve(true)}
-                  className={`px-4 py-2.5 min-h-[42px] text-xs font-semibold text-white rounded-lg ${
+                  className={`px-4 py-2.5 min-h-[42px] text-[14px] font-semibold text-white rounded-lg ${
                     confirmState.opts.destructive
                       ? 'bg-red-600 hover:bg-red-700'
                       : 'bg-[#01A039] hover:bg-[#01822E]'

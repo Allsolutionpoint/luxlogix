@@ -96,8 +96,8 @@ export function FloatingSupportWidget() {
           >
             <div className="bg-gradient-to-r from-[#0F1F3D] to-[#1A3260] text-white px-5 py-4 flex items-center justify-between gap-3">
               <div>
-                <h2 className="text-sm font-bold">24/7 Customer Support</h2>
-                <p className="text-xs text-slate-300 mt-0.5">
+                <h2 className="text-[16px] font-semibold text-white">24/7 Customer Support</h2>
+                <p className="text-[12px] font-medium text-slate-300 mt-0.5">
                   Pan-India Dispatch Desk · {BRAND.phone}
                 </p>
               </div>
@@ -124,7 +124,7 @@ export function FloatingSupportWidget() {
                     setOpen(false);
                     router.push(`/track?id=${encodeURIComponent(quickTrackId.trim().toUpperCase())}`);
                   }}
-                  className="flex gap-2 pb-2 border-b border-slate-100"
+                  className="flex gap-2 pb-2.5 border-b border-slate-100"
                 >
                   <input
                     type="text"
@@ -132,11 +132,11 @@ export function FloatingSupportWidget() {
                     onChange={(e) => setQuickTrackId(e.target.value.toUpperCase())}
                     placeholder="Tracking ID (LLX-...)"
                     aria-label="Quick tracking ID"
-                    className="flex-1 px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#01A039]"
+                    className="flex-1 px-3 py-2 text-[14px] font-normal border border-slate-200 rounded-lg focus:outline-none focus:border-[#01A039]"
                   />
                   <button
                     type="submit"
-                    className="px-3.5 py-2 text-xs font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-lg whitespace-nowrap"
+                    className="px-4 py-2 text-[14px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-lg whitespace-nowrap"
                   >
                     Track
                   </button>
@@ -152,11 +152,11 @@ export function FloatingSupportWidget() {
                     <span className="flex items-center gap-3">
                       <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
                       <span>
-                        <span className="block text-xs font-bold text-[#0F1F3D]">WhatsApp Support</span>
-                        <span className="block text-[11px] text-slate-500">Message +91 {BRAND.phone}</span>
+                        <span className="block text-[14px] font-semibold text-[#0F1F3D]">WhatsApp Support</span>
+                        <span className="block text-[12px] font-normal text-slate-600 mt-0.5">Message +91 {BRAND.phone}</span>
                       </span>
                     </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                    <ArrowRight className="w-4 h-4 text-slate-400" />
                   </a>
 
                   <a
@@ -166,11 +166,11 @@ export function FloatingSupportWidget() {
                     <span className="flex items-center gap-3">
                       <Phone className="w-4 h-4 text-[#01A039] shrink-0" />
                       <span>
-                        <span className="block text-xs font-bold text-[#0F1F3D]">Call Support</span>
-                        <span className="block text-[11px] text-slate-500 tabular-nums">{BRAND.phone} (24/7 Desk)</span>
+                        <span className="block text-[14px] font-semibold text-[#0F1F3D]">Call Support</span>
+                        <span className="block text-[12px] font-normal text-slate-600 tabular-nums mt-0.5">{BRAND.phone} (24/7 Desk)</span>
                       </span>
                     </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                    <ArrowRight className="w-4 h-4 text-slate-400" />
                   </a>
 
                   <button
@@ -184,11 +184,11 @@ export function FloatingSupportWidget() {
                     <span className="flex items-center gap-3">
                       <MessageSquare className="w-4 h-4 text-[#0F1F3D] shrink-0" />
                       <span>
-                        <span className="block text-xs font-bold text-[#0F1F3D]">Live Chat / Send Inquiry</span>
-                        <span className="block text-[11px] text-slate-500">Submit a tracked message to our support desk</span>
+                        <span className="block text-[14px] font-semibold text-[#0F1F3D]">Live Chat / Send Inquiry</span>
+                        <span className="block text-[12px] font-normal text-slate-600 mt-0.5">Submit a tracked message to our support desk</span>
                       </span>
                     </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                    <ArrowRight className="w-4 h-4 text-slate-400" />
                   </button>
 
                   <Link
@@ -199,11 +199,11 @@ export function FloatingSupportWidget() {
                     <span className="flex items-center gap-3">
                       <PackageSearch className="w-4 h-4 text-[#0F1F3D] shrink-0" />
                       <span>
-                        <span className="block text-xs font-bold text-[#0F1F3D]">Track My Order</span>
-                        <span className="block text-[11px] text-slate-500">View milestones &amp; verified GPS map</span>
+                        <span className="block text-[14px] font-semibold text-[#0F1F3D]">Track My Order</span>
+                        <span className="block text-[12px] font-normal text-slate-600 mt-0.5">View milestones &amp; verified GPS map</span>
                       </span>
                     </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                    <ArrowRight className="w-4 h-4 text-slate-400" />
                   </Link>
 
                   <Link
@@ -214,11 +214,11 @@ export function FloatingSupportWidget() {
                     <span className="flex items-center gap-3">
                       <HelpCircle className="w-4 h-4 text-[#0F1F3D] shrink-0" />
                       <span>
-                        <span className="block text-xs font-bold text-[#0F1F3D]">Booking Help &amp; Estimator</span>
-                        <span className="block text-[11px] text-slate-500">Step-by-step truck &amp; load booking</span>
+                        <span className="block text-[14px] font-semibold text-[#0F1F3D]">Booking Help &amp; Estimator</span>
+                        <span className="block text-[12px] font-normal text-slate-600 mt-0.5">Step-by-step truck &amp; load booking</span>
                       </span>
                     </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                    <ArrowRight className="w-4 h-4 text-slate-400" />
                   </Link>
 
                   <Link
@@ -229,38 +229,38 @@ export function FloatingSupportWidget() {
                     <span className="flex items-center gap-3">
                       <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
                       <span>
-                        <span className="block text-xs font-bold text-[#0F1F3D]">Raise a Complaint</span>
-                        <span className="block text-[11px] text-slate-500">Log a shipment issue or billing ticket</span>
+                        <span className="block text-[14px] font-semibold text-[#0F1F3D]">Raise a Complaint</span>
+                        <span className="block text-[12px] font-normal text-slate-600 mt-0.5">Log a shipment issue or billing ticket</span>
                       </span>
                     </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                    <ArrowRight className="w-4 h-4 text-slate-400" />
                   </Link>
                 </div>
               </div>
             ) : (
               <div className="p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-bold text-[#0F1F3D]">Message Support Desk</p>
+                  <p className="text-[12px] font-semibold text-[#0F1F3D]">Message Support Desk</p>
                   <button
                     type="button"
                     onClick={() => setMode('menu')}
-                    className="text-xs font-medium text-slate-500 hover:text-[#0F1F3D]"
+                    className="text-[12px] font-medium text-slate-500 hover:text-[#0F1F3D]"
                   >
                     ← Back
                   </button>
                 </div>
 
                 {submittedTicket ? (
-                  <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-2 text-xs">
-                    <p className="font-bold text-emerald-900">Inquiry Ticket Logged: {submittedTicket}</p>
-                    <p className="text-emerald-800">
+                  <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-2 text-[13px]">
+                    <p className="font-semibold text-emerald-900">Inquiry Ticket Logged: {submittedTicket}</p>
+                    <p className="text-emerald-800 font-normal">
                       Our operations desk has received your request. For urgent dispatch assistance, call{' '}
                       <a href={BRAND.phoneHref} className="font-semibold underline">{BRAND.phone}</a>.
                     </p>
                     <button
                       type="button"
                       onClick={() => setMode('menu')}
-                      className="mt-1 px-3 py-1.5 text-xs font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-lg"
+                      className="mt-1 px-3 py-1.5 text-[14px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-lg"
                     >
                       Back to Support Options
                     </button>
@@ -323,7 +323,7 @@ export function FloatingSupportWidget() {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label="Open 24/7 Customer Support"
-        className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#0F1F3D] hover:bg-[#192F57] text-white text-xs font-semibold shadow-xl border border-slate-700 transition-transform hover:-translate-y-0.5"
+        className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#0F1F3D] hover:bg-[#192F57] text-white text-[14px] font-semibold shadow-xl border border-slate-700 transition-transform hover:-translate-y-0.5"
       >
         {open ? <X className="w-4 h-4 text-[#4ADE80]" /> : <Headphones className="w-4 h-4 text-[#4ADE80]" />}
         <span>24/7 Support</span>

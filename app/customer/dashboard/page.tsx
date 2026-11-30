@@ -192,14 +192,14 @@ export default function CustomerDashboardPage() {
 <meta charset="utf-8" />
 <title>Tax Invoice ${escapeHtml(payment.invoiceNumber)}</title>
 <style>
-  body { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; color: #0F1F3D; margin: 40px; max-width: 760px; background: #FFFFFF; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: #0F1F3D; margin: 40px; max-width: 760px; background: #FFFFFF; line-height: 1.6; }
   .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0F1F3D; padding-bottom: 16px; }
-  .brand { font-size: 20px; font-weight: 800; color: #0F1F3D; }
+  .brand { font-family: 'Poppins', 'Inter', sans-serif; font-size: 20px; font-weight: 700; color: #0F1F3D; letter-spacing: -0.02em; }
   .accent { color: #01A039; }
   .meta { font-size: 12px; color: #475569; margin-top: 4px; }
   table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 13px; }
   th, td { border: 1px solid #CBD5E1; padding: 10px 12px; text-align: left; }
-  th { background: #F8FAFC; color: #0F1F3D; }
+  th { background: #F8FAFC; color: #0F1F3D; font-weight: 600; }
   .right { text-align: right; font-variant-numeric: tabular-nums; }
   .total { font-weight: 700; font-size: 15px; background: #F8FAFC; color: #0F1F3D; }
   .footer { margin-top: 32px; font-size: 11px; color: #64748B; border-top: 1px solid #E2E8F0; padding-top: 12px; }
@@ -405,7 +405,7 @@ export default function CustomerDashboardPage() {
 
   if (authLoading || !user) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center text-sm text-slate-500">
+      <div className="min-h-[60vh] flex items-center justify-center text-[15px] text-slate-500">
         <Loader2 className="w-5 h-5 animate-spin mr-2" /> Loading Customer Dashboard...
       </div>
     );
@@ -419,20 +419,20 @@ export default function CustomerDashboardPage() {
         {/* Customer Header Card */}
         <div className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
           <div>
-            <p className="text-xs font-mono font-bold text-[#017A2B]">CUSTOMER WORKSPACE</p>
-            <h1 className="text-2xl font-bold text-[#0F1F3D] mt-0.5">Welcome, {user.name}</h1>
-            <p className="text-xs text-slate-500">{user.email}</p>
+            <p className="text-[12px] font-medium text-[#017A2B]">Customer Workspace</p>
+            <h1 className="text-[24px] sm:text-[32px] font-bold tracking-[-0.02em] leading-[1.12] text-[#0F1F3D] mt-1">Welcome, {user.name}</h1>
+            <p className="text-[13px] text-slate-600 mt-1">{user.email}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
               href="/book"
-              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] text-xs font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] text-[14px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
             >
               <Plus className="w-4 h-4" /> Book New Shipment
             </Link>
             <Link
               href="/track"
-              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] text-xs font-semibold text-[#0F1F3D] bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] text-[14px] font-semibold text-[#0F1F3D] bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors"
             >
               <PackageSearch className="w-4 h-4" /> Track Shipment
             </Link>
@@ -442,7 +442,7 @@ export default function CustomerDashboardPage() {
                 await signOut();
                 router.push('/');
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[42px] text-xs font-semibold text-slate-700 border border-slate-200 rounded-xl hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[42px] text-[13px] font-semibold text-slate-700 border border-slate-200 rounded-xl hover:bg-slate-50"
             >
               <LogOut className="w-3.5 h-3.5" /> Sign Out
             </button>
@@ -452,26 +452,26 @@ export default function CustomerDashboardPage() {
         {/* Summary Metric Strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-            <p className="text-xs text-slate-500">Active Shipments</p>
-            <p className="text-2xl font-bold font-mono tabular-nums text-[#017A2B] mt-1">
+            <p className="text-[12px] font-medium text-slate-600">Active Shipments</p>
+            <p className="font-heading text-[24px] sm:text-[30px] font-bold tabular-nums text-[#017A2B] mt-1.5">
               {activeShipments.length}
             </p>
           </div>
           <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-            <p className="text-xs text-slate-500">Total Bookings</p>
-            <p className="text-2xl font-bold font-mono tabular-nums text-[#0F1F3D] mt-1">
+            <p className="text-[12px] font-medium text-slate-600">Total Bookings</p>
+            <p className="font-heading text-[24px] sm:text-[30px] font-bold tabular-nums text-[#0F1F3D] mt-1.5">
               {shipments.length}
             </p>
           </div>
           <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-            <p className="text-xs text-slate-500">Delivered Orders</p>
-            <p className="text-2xl font-bold font-mono tabular-nums text-emerald-700 mt-1">
+            <p className="text-[12px] font-medium text-slate-600">Delivered Orders</p>
+            <p className="font-heading text-[24px] sm:text-[30px] font-bold tabular-nums text-emerald-700 mt-1.5">
               {deliveredCount}
             </p>
           </div>
           <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-            <p className="text-xs text-slate-500">Saved Addresses</p>
-            <p className="text-2xl font-bold font-mono tabular-nums text-[#0F1F3D] mt-1">
+            <p className="text-[12px] font-medium text-slate-600">Saved Addresses</p>
+            <p className="font-heading text-[24px] sm:text-[30px] font-bold tabular-nums text-[#0F1F3D] mt-1.5">
               {addresses.length}
             </p>
           </div>
@@ -494,7 +494,7 @@ export default function CustomerDashboardPage() {
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id as Tab)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[40px] text-xs font-semibold rounded-xl transition-colors whitespace-nowrap ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[40px] text-[13px] font-semibold rounded-xl transition-colors whitespace-nowrap ${
                   tab === item.id ? 'bg-[#0F1F3D] text-white' : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
@@ -519,12 +519,12 @@ export default function CustomerDashboardPage() {
               <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-lg font-bold text-[#0F1F3D]">Active Shipments</h2>
-                    <p className="text-xs text-slate-500">Ongoing orders currently scheduled or in transit across India.</p>
+                    <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Active Shipments</h2>
+                    <p className="text-[13px] text-slate-600 mt-0.5">Ongoing orders currently scheduled or in transit across India.</p>
                   </div>
                   <Link
                     href="/book"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl"
                   >
                     <Plus className="w-3.5 h-3.5" /> New Shipment
                   </Link>
@@ -532,11 +532,11 @@ export default function CustomerDashboardPage() {
 
                 {activeShipments.length === 0 ? (
                   <div className="py-10 text-center space-y-3">
-                    <p className="text-sm text-slate-600">You have no active shipments in transit right now.</p>
+                    <p className="text-[15px] text-slate-600">You have no active shipments in transit right now.</p>
                     <div className="flex justify-center gap-3">
                       <Link
                         href="/book"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 text-[14px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl"
                       >
                         Book a Shipment
                       </Link>
@@ -544,7 +544,7 @@ export default function CustomerDashboardPage() {
                         <button
                           type="button"
                           onClick={() => setTab('history')}
-                          className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#0F1F3D] border border-slate-200 hover:bg-slate-50 rounded-xl"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 text-[14px] font-semibold text-[#0F1F3D] border border-slate-200 hover:bg-slate-50 rounded-xl"
                         >
                           View Past Bookings
                         </button>
@@ -560,25 +560,25 @@ export default function CustomerDashboardPage() {
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div>
-                            <p className="text-sm font-mono font-bold text-[#0F1F3D]">{s.trackingId}</p>
-                            <p className="text-xs text-slate-600 mt-0.5">
+                            <p className="text-[15px] font-semibold tabular-nums text-[#0F1F3D]">{s.trackingId}</p>
+                            <p className="text-[13px] text-slate-600 mt-0.5">
                               {s.pickupCity} → {s.deliveryCity} · {s.vehicleCategory}
                             </p>
                           </div>
-                          <span className="text-xs font-semibold capitalize text-[#017A2B]">
+                          <span className="text-[12px] font-semibold capitalize text-[#017A2B]">
                             {s.status.replace(/_/g, ' ')}
                           </span>
                         </div>
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 border-t border-slate-100 pt-2.5">
-                          <span>Est. Delivery: <strong className="font-mono text-[#0F1F3D]">{s.estimatedDeliveryDate}</strong></span>
-                          <span className="font-mono font-bold text-[#0F1F3D] tabular-nums">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-slate-500 border-t border-slate-100 pt-2.5">
+                          <span>Est. Delivery: <strong className="font-semibold tabular-nums text-[#0F1F3D]">{s.estimatedDeliveryDate}</strong></span>
+                          <span className="font-semibold text-[#0F1F3D] tabular-nums">
                             ₹{s.totalAmountInr.toLocaleString('en-IN')}
                           </span>
                         </div>
                         <div className="flex items-center gap-2 pt-1">
                           <Link
                             href={`/track?id=${s.trackingId}`}
-                            className="flex-1 text-center px-3 py-2 text-xs font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-lg"
+                            className="flex-1 text-center px-3 py-2 text-[13px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-lg"
                           >
                             Track Order
                           </Link>
@@ -586,7 +586,7 @@ export default function CustomerDashboardPage() {
                             <button
                               type="button"
                               onClick={() => void cancelShipment(s.trackingId)}
-                              className="px-3 py-2 text-xs font-semibold text-red-600 border border-red-200 hover:bg-red-50 rounded-lg"
+                              className="px-3 py-2 text-[13px] font-semibold text-red-600 border border-red-200 hover:bg-red-50 rounded-lg"
                             >
                               Cancel
                             </button>
@@ -603,11 +603,11 @@ export default function CustomerDashboardPage() {
             {tab === 'history' && (
               <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-lg font-bold text-[#0F1F3D]">Complete Booking History</h2>
+                  <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Complete Booking History</h2>
                   <select
                     value={historyFilter}
                     onChange={(e) => setHistoryFilter(e.target.value)}
-                    className="px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white"
+                    className="px-3 py-2 text-[13px] border border-slate-300 rounded-xl bg-white"
                   >
                     <option value="all">All Statuses</option>
                     <option value="order_booked">Order Booked</option>
@@ -619,10 +619,10 @@ export default function CustomerDashboardPage() {
                 </div>
 
                 {filteredHistory.length === 0 ? (
-                  <p className="text-sm text-slate-600 py-8 text-center">No shipments found for this status filter.</p>
+                  <p className="text-[15px] text-slate-600 py-8 text-center">No shipments found for this status filter.</p>
                 ) : (
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
+                    <table className="w-full text-left text-[13px]">
                       <thead className="bg-slate-50 border-y border-slate-200 text-slate-600">
                         <tr>
                           <th className="py-3 px-3 font-semibold">Tracking ID</th>
@@ -638,13 +638,13 @@ export default function CustomerDashboardPage() {
                           const inv = payments.find((p) => p.trackingId === s.trackingId);
                           return (
                             <tr key={s.id} className="hover:bg-slate-50">
-                              <td className="py-3 px-3 font-mono font-semibold text-[#0F1F3D]">{s.trackingId}</td>
+                              <td className="py-3 px-3 font-semibold tabular-nums text-[#0F1F3D]">{s.trackingId}</td>
                               <td className="py-3 px-3">{s.pickupCity} → {s.deliveryCity}</td>
                               <td className="py-3 px-3 text-slate-600">{s.vehicleCategory}</td>
                               <td className="py-3 px-3 capitalize font-medium text-[#017A2B]">
                                 {s.status.replace(/_/g, ' ')}
                               </td>
-                              <td className="py-3 px-3 font-mono tabular-nums text-right">
+                              <td className="py-3 px-3 tabular-nums font-medium text-right">
                                 ₹{s.totalAmountInr.toLocaleString('en-IN')}
                               </td>
                               <td className="py-3 px-3 text-right space-x-3 whitespace-nowrap">
@@ -687,14 +687,14 @@ export default function CustomerDashboardPage() {
             {tab === 'invoices' && (
               <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm">
                 <div>
-                  <h2 className="text-lg font-bold text-[#0F1F3D]">Payment History &amp; Tax Invoices</h2>
-                  <p className="text-xs text-slate-500">Download itemized GST tax invoices for any completed or COD booking.</p>
+                  <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Payment History &amp; Tax Invoices</h2>
+                  <p className="text-[13px] text-slate-500 mt-0.5">Download itemized GST tax invoices for any completed or COD booking.</p>
                 </div>
                 {payments.length === 0 ? (
-                  <p className="text-sm text-slate-600 py-8 text-center">No payment receipts generated yet.</p>
+                  <p className="text-[15px] text-slate-600 py-8 text-center">No payment receipts generated yet.</p>
                 ) : (
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
+                    <table className="w-full text-left text-[13px]">
                       <thead className="bg-slate-50 border-y border-slate-200 text-slate-600">
                         <tr>
                           <th className="py-3 px-3 font-semibold">Invoice No</th>
@@ -708,20 +708,20 @@ export default function CustomerDashboardPage() {
                       <tbody className="divide-y divide-slate-100">
                         {payments.map((p) => (
                           <tr key={p.id} className="hover:bg-slate-50">
-                            <td className="py-3 px-3 font-mono font-semibold text-[#0F1F3D]">{p.invoiceNumber}</td>
-                            <td className="py-3 px-3 font-mono">{p.trackingId}</td>
+                            <td className="py-3 px-3 font-semibold tabular-nums text-[#0F1F3D]">{p.invoiceNumber}</td>
+                            <td className="py-3 px-3 tabular-nums">{p.trackingId}</td>
                             <td className="py-3 px-3 uppercase">{p.method}</td>
                             <td className="py-3 px-3 capitalize text-emerald-700 font-medium">
                               {p.status.replace(/_/g, ' ')}
                             </td>
-                            <td className="py-3 px-3 font-mono tabular-nums text-right">
+                            <td className="py-3 px-3 tabular-nums font-medium text-right">
                               ₹{p.amountInr.toLocaleString('en-IN')}
                             </td>
                             <td className="py-3 px-3 text-right">
                               <button
                                 type="button"
                                 onClick={() => downloadInvoiceDocument(p)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[#0F1F3D] border border-slate-300 rounded-lg hover:border-[#01A039] hover:text-[#017A2B]"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[12px] font-semibold text-[#0F1F3D] border border-slate-300 rounded-lg hover:border-[#01A039] hover:text-[#017A2B]"
                               >
                                 <Download className="w-3.5 h-3.5" /> Download
                               </button>
@@ -742,14 +742,14 @@ export default function CustomerDashboardPage() {
                   onSubmit={handleSaveAddress}
                   className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 space-y-3 shadow-sm"
                 >
-                  <h2 className="text-base font-bold text-[#0F1F3D]">Add Pickup / Delivery Address</h2>
+                  <h2 className="text-[18px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Add Pickup / Delivery Address</h2>
                   <input
                     type="text"
                     required
                     value={addrLabel}
                     onChange={(e) => setAddrLabel(e.target.value)}
                     placeholder="Label (e.g. Mumbai Warehouse)"
-                    className="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl"
+                    className="w-full px-3 py-2.5 text-[15px] border border-slate-300 rounded-xl"
                   />
                   <div className="grid grid-cols-2 gap-2.5">
                     <input
@@ -758,7 +758,7 @@ export default function CustomerDashboardPage() {
                       value={addrContact}
                       onChange={(e) => setAddrContact(e.target.value)}
                       placeholder="Contact Name"
-                      className="px-3 py-2.5 text-sm border border-slate-300 rounded-xl"
+                      className="px-3 py-2.5 text-[15px] border border-slate-300 rounded-xl"
                     />
                     <input
                       type="tel"
@@ -766,7 +766,7 @@ export default function CustomerDashboardPage() {
                       value={addrPhone}
                       onChange={(e) => setAddrPhone(e.target.value)}
                       placeholder="Phone"
-                      className="px-3 py-2.5 text-sm border border-slate-300 rounded-xl"
+                      className="px-3 py-2.5 text-[15px] border border-slate-300 rounded-xl"
                     />
                   </div>
                   <input
@@ -775,7 +775,7 @@ export default function CustomerDashboardPage() {
                     value={addrLine}
                     onChange={(e) => setAddrLine(e.target.value)}
                     placeholder="Street / Building"
-                    className="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl"
+                    className="w-full px-3 py-2.5 text-[15px] border border-slate-300 rounded-xl"
                   />
                   <div className="grid grid-cols-2 gap-2.5">
                     <input
@@ -784,7 +784,7 @@ export default function CustomerDashboardPage() {
                       value={addrCity}
                       onChange={(e) => setAddrCity(e.target.value)}
                       placeholder="City"
-                      className="px-3 py-2.5 text-sm border border-slate-300 rounded-xl"
+                      className="px-3 py-2.5 text-[15px] border border-slate-300 rounded-xl"
                     />
                     <input
                       type="text"
@@ -793,13 +793,13 @@ export default function CustomerDashboardPage() {
                       value={addrPin}
                       onChange={(e) => setAddrPin(e.target.value.replace(/\D/g, ''))}
                       placeholder="6-Digit PIN"
-                      className="px-3 py-2.5 text-sm font-mono border border-slate-300 rounded-xl"
+                      className="px-3 py-2.5 text-[15px] tabular-nums border border-slate-300 rounded-xl"
                     />
                   </div>
                   <select
                     value={addrState}
                     onChange={(e) => setAddrState(e.target.value)}
-                    className="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white"
+                    className="w-full px-3 py-2.5 text-[15px] border border-slate-300 rounded-xl bg-white"
                   >
                     {INDIAN_STATES_AND_UTS.map((s) => (
                       <option key={s} value={s}>
@@ -809,28 +809,28 @@ export default function CustomerDashboardPage() {
                   </select>
                   <button
                     type="submit"
-                    className="w-full py-2.5 min-h-[44px] text-sm font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
+                    className="w-full py-2.5 min-h-[44px] text-[14px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
                   >
                     Save Address
                   </button>
                 </form>
 
                 <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 space-y-3 shadow-sm">
-                  <h2 className="text-base font-bold text-[#0F1F3D]">Saved Address Book</h2>
+                  <h2 className="text-[18px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Saved Address Book</h2>
                   {addresses.length === 0 ? (
-                    <p className="text-sm text-slate-600">No saved addresses yet.</p>
+                    <p className="text-[15px] text-slate-600">No saved addresses yet.</p>
                   ) : (
                     <div className="divide-y divide-slate-200">
                       {addresses.map((a) => (
                         <div key={a.id} className="py-3 flex items-start justify-between gap-4">
-                          <div className="text-xs space-y-0.5">
-                            <p className="font-bold text-[#0F1F3D] text-sm">{a.label}</p>
+                          <div className="text-[13px] space-y-0.5">
+                            <p className="font-semibold text-[#0F1F3D] text-[15px]">{a.label}</p>
                             <p className="text-slate-700">
                               {a.contactName} · {a.contactPhone}
                             </p>
                             <p className="text-slate-600">
                               {a.addressLine}, {a.city}, {a.state} -{' '}
-                              <span className="font-mono">{a.pincode}</span>
+                              <span className="tabular-nums font-medium">{a.pincode}</span>
                             </p>
                           </div>
                           <button
@@ -856,13 +856,13 @@ export default function CustomerDashboardPage() {
                   onSubmit={handleCreateTicket}
                   className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 space-y-3 shadow-sm"
                 >
-                  <h2 className="text-base font-bold text-[#0F1F3D]">Raise Support Ticket / Complaint</h2>
+                  <h2 className="text-[18px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Raise Support Ticket / Complaint</h2>
                   <input
                     type="text"
                     value={tktTracking}
                     onChange={(e) => setTktTracking(e.target.value.toUpperCase())}
                     placeholder="Tracking ID (Optional)"
-                    className="w-full px-3 py-2.5 text-sm font-mono border border-slate-300 rounded-xl"
+                    className="w-full px-3 py-2.5 text-[15px] tabular-nums border border-slate-300 rounded-xl"
                   />
                   <input
                     type="text"
@@ -870,7 +870,7 @@ export default function CustomerDashboardPage() {
                     value={tktSubject}
                     onChange={(e) => setTktSubject(e.target.value)}
                     placeholder="Subject"
-                    className="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl"
+                    className="w-full px-3 py-2.5 text-[15px] border border-slate-300 rounded-xl"
                   />
                   <textarea
                     rows={3}
@@ -878,11 +878,11 @@ export default function CustomerDashboardPage() {
                     value={tktMsg}
                     onChange={(e) => setTktMsg(e.target.value)}
                     placeholder="Describe your shipment issue or billing question"
-                    className="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl"
+                    className="w-full px-3 py-2.5 text-[15px] border border-slate-300 rounded-xl"
                   />
                   <button
                     type="submit"
-                    className="w-full py-2.5 min-h-[44px] text-sm font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
+                    className="w-full py-2.5 min-h-[44px] text-[14px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
                   >
                     Submit Ticket
                   </button>
@@ -890,30 +890,30 @@ export default function CustomerDashboardPage() {
 
                 <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 space-y-3 shadow-sm">
                   <div className="flex items-center justify-between gap-3">
-                    <h2 className="text-base font-bold text-[#0F1F3D]">My Support Tickets</h2>
+                    <h2 className="text-[18px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">My Support Tickets</h2>
                     <a
                       href={BRAND.phoneHref}
-                      className="text-xs font-semibold text-[#017A2B] hover:underline"
+                      className="text-[13px] font-semibold text-[#017A2B] hover:underline"
                     >
                       Call Desk: {BRAND.phone}
                     </a>
                   </div>
                   {tickets.length === 0 ? (
-                    <p className="text-sm text-slate-600">No support tickets filed yet.</p>
+                    <p className="text-[15px] text-slate-600">No support tickets filed yet.</p>
                   ) : (
                     <div className="divide-y divide-slate-200">
                       {tickets.map((t) => (
-                        <div key={t.id} className="py-3 text-xs space-y-1">
+                        <div key={t.id} className="py-3 text-[13px] space-y-1">
                           <div className="flex items-center justify-between">
-                            <span className="font-mono font-semibold text-[#0F1F3D] inline-flex items-center gap-1.5">
+                            <span className="font-semibold tabular-nums text-[#0F1F3D] inline-flex items-center gap-1.5">
                               <Ticket className="w-3.5 h-3.5 text-[#01A039]" />
                               {t.ticketNumber}
                             </span>
                             <span className="capitalize font-semibold text-emerald-700">{t.status}</span>
                           </div>
-                          <p className="font-semibold text-sm text-[#0F1F3D]">{t.subject}</p>
+                          <p className="font-semibold text-[15px] text-[#0F1F3D]">{t.subject}</p>
                           {t.adminReply && (
-                            <p className="bg-slate-50 border border-slate-200 p-2.5 rounded-xl text-slate-700">
+                            <p className="bg-slate-50 border border-slate-200 p-2.5 rounded-xl text-slate-700 leading-[1.55]">
                               <strong>Support Reply:</strong> {t.adminReply}
                             </p>
                           )}
@@ -929,31 +929,31 @@ export default function CustomerDashboardPage() {
             {tab === 'notifications' && (
               <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-bold text-[#0F1F3D]">Shipment Alerts</h2>
+                  <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Shipment Alerts</h2>
                   {unreadNotifs > 0 && (
                     <button
                       type="button"
                       onClick={() => void markNotifsRead()}
-                      className="text-xs font-semibold text-[#017A2B] hover:underline"
+                      className="text-[13px] font-semibold text-[#017A2B] hover:underline"
                     >
                       Mark All Read
                     </button>
                   )}
                 </div>
                 {notifications.length === 0 ? (
-                  <p className="text-sm text-slate-600">No shipment alerts yet.</p>
+                  <p className="text-[15px] text-slate-600">No shipment alerts yet.</p>
                 ) : (
                   <div className="divide-y divide-slate-200">
                     {notifications.map((n) => (
                       <div key={n.id} className="py-3 flex items-start justify-between gap-4">
-                        <div className="space-y-0.5">
-                          <p className="text-sm font-semibold text-[#0F1F3D] inline-flex items-center gap-1.5">
-                            {!n.isRead && <CheckCircle2 className="w-3.5 h-3.5 text-[#01A039]" />}
+                        <div className="space-y-1">
+                          <p className="text-[15px] font-semibold text-[#0F1F3D] inline-flex items-center gap-1.5">
+                            {!n.isRead && <CheckCircle2 className="w-4 h-4 text-[#01A039]" />}
                             {n.title}
                           </p>
-                          <p className="text-xs text-slate-600">{n.message}</p>
+                          <p className="text-[14px] text-slate-600 leading-[1.6]">{n.message}</p>
                         </div>
-                        <span className="text-[11px] font-mono text-slate-400 whitespace-nowrap">
+                        <span className="text-[12px] text-slate-500 whitespace-nowrap tabular-nums">
                           {new Date(n.createdAt).toLocaleDateString('en-IN')}
                         </span>
                       </div>
@@ -969,47 +969,47 @@ export default function CustomerDashboardPage() {
                 onSubmit={handleProfileUpdate}
                 className="max-w-lg bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm"
               >
-                <h2 className="text-lg font-bold text-[#0F1F3D]">Account &amp; GST Profile</h2>
+                <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Account &amp; GST Profile</h2>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Full Name</label>
+                  <label className="block text-[12px] font-medium text-slate-700 mb-1">Full Name</label>
                   <input
                     type="text"
                     required
                     value={profileName}
                     onChange={(e) => setProfileName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl"
+                    className="w-full px-3.5 py-2.5 text-[15px] border border-slate-300 rounded-xl"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Mobile Number</label>
+                  <label className="block text-[12px] font-medium text-slate-700 mb-1">Mobile Number</label>
                   <input
                     type="tel"
                     value={profilePhone}
                     onChange={(e) => setProfilePhone(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl"
+                    className="w-full px-3.5 py-2.5 text-[15px] border border-slate-300 rounded-xl"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Company / Trade Name</label>
+                  <label className="block text-[12px] font-medium text-slate-700 mb-1">Company / Trade Name</label>
                   <input
                     type="text"
                     value={profileCompany}
                     onChange={(e) => setProfileCompany(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl"
+                    className="w-full px-3.5 py-2.5 text-[15px] border border-slate-300 rounded-xl"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">GSTIN Number</label>
+                  <label className="block text-[12px] font-medium text-slate-700 mb-1">GSTIN Number</label>
                   <input
                     type="text"
                     value={profileGst}
                     onChange={(e) => setProfileGst(e.target.value.toUpperCase())}
-                    className="w-full px-3.5 py-2.5 text-sm font-mono border border-slate-300 rounded-xl"
+                    className="w-full px-3.5 py-2.5 text-[15px] tabular-nums border border-slate-300 rounded-xl"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 min-h-[44px] text-sm font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl transition-colors"
+                  className="px-5 py-2.5 min-h-[44px] text-[14px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl transition-colors"
                 >
                   Save Profile Changes
                 </button>

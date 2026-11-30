@@ -43,32 +43,32 @@ export default function HomePage() {
       <section className="relative bg-gradient-to-b from-slate-50 to-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600">
-                <span className="font-semibold text-[#017A2B]">All India Transport &amp; Freight</span>
+            <div className="lg:col-span-6 space-y-6">
+              <div className="flex flex-wrap items-center gap-2 text-[12px] font-medium text-slate-600">
+                <span className="text-[#017A2B] font-medium">All India Transport &amp; Freight</span>
                 <span aria-hidden="true">·</span>
-                <span>{BRAND.subTagline}</span>
+                <span className="text-[#053317] font-medium">{BRAND.subTagline}</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#0F1F3D] leading-[1.12] [text-wrap:balance]">
+              <h1 className="text-[34px] sm:text-[42px] lg:text-[60px] font-extrabold tracking-[-0.025em] text-[#0F1F3D] leading-[1.08] max-w-2xl [text-wrap:balance]">
                 Moving India Forward, One Delivery at a Time.
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+              <p className="text-[15px] sm:text-[16px] lg:text-[17px] font-normal text-slate-600 leading-[1.65] max-w-xl">
                 Fast, Safe &amp; Affordable Logistics Solutions Across India.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <Link
                   href="/book?mode=truck"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] text-sm font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors whitespace-nowrap"
                 >
                   Book a Truck
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/pricing"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] text-sm font-semibold text-[#0F1F3D] bg-white border border-slate-300 hover:bg-slate-50 rounded-xl transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] text-[14px] sm:text-[15px] font-semibold text-[#0F1F3D] bg-white border border-slate-300 hover:border-[#01A039] hover:text-[#053317] rounded-xl transition-colors whitespace-nowrap"
                 >
                   Calculate Freight Price
                 </Link>
@@ -85,8 +85,8 @@ export default function HomePage() {
                   referrerPolicy="no-referrer"
                   priority
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F1F3D]/85 via-[#0F1F3D]/20 to-transparent flex items-end p-4">
-                  <p className="text-xs font-medium text-white">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F1F3D]/85 via-[#0F1F3D]/20 to-transparent flex items-end p-5">
+                  <p className="text-xs sm:text-[13px] font-medium text-white leading-snug">
                     Dedicated FTL Trucks · Consolidated PTL Loads · Door-to-Door Parcels
                   </p>
                 </div>
@@ -104,43 +104,43 @@ export default function HomePage() {
           </div>
 
           {/* Three Large Action Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:border-[#01A039] transition-colors">
-              <div className="space-y-3">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:border-[#01A039] transition-colors">
+              <div className="space-y-3.5">
                 <div className="w-11 h-11 rounded-xl bg-[#F1FAF4] text-[#01A039] border border-[#CBEAD6] flex items-center justify-center">
                   <Truck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold tracking-tight text-[#0F1F3D]">BOOK A TRUCK</h2>
-                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
-                    Book transport for your goods easily. Choose from Two-Wheelers to 32-Foot Containers.
+                  <h2 className="text-[19px] sm:text-[20px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#0F1F3D]">Book a Truck</h2>
+                  <p className="text-[15px] font-normal text-slate-600 mt-2 leading-[1.6]">
+                    Book transport for your goods easily. Choose from Two-Wheelers to 22-Foot Containers.
                   </p>
                 </div>
               </div>
               <Link
                 href="/book?mode=truck"
-                className="mt-5 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
+                className="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
               >
                 Book a Truck
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:border-[#0F1F3D] transition-colors">
-              <div className="space-y-3">
+            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:border-[#0F1F3D] transition-colors">
+              <div className="space-y-3.5">
                 <div className="w-11 h-11 rounded-xl bg-slate-100 text-[#0F1F3D] border border-slate-200 flex items-center justify-center">
                   <Package className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold tracking-tight text-[#0F1F3D]">BOOK A LOAD</h2>
-                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
+                  <h2 className="text-[19px] sm:text-[20px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#0F1F3D]">Book a Load</h2>
+                  <p className="text-[15px] font-normal text-slate-600 mt-2 leading-[1.6]">
                     Post your load and connect with verified transporters for FTL, PTL, and commercial cargo.
                   </p>
                 </div>
               </div>
               <Link
                 href="/book?mode=load"
-                className="mt-5 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl transition-colors"
+                className="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl transition-colors"
               >
                 Post Your Load
                 <ArrowRight className="w-4 h-4" />
@@ -158,38 +158,38 @@ export default function HomePage() {
       </section>
 
       {/* 3. CUSTOMER TRUST SECTION (GENUINE SYSTEM CAPABILITIES ONLY) */}
-      <section className="bg-gradient-to-br from-[#0F1F3D] to-[#1A3260] text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-2xl space-y-2">
-              <p className="text-xs font-mono text-[#4ADE80]">WHY SHIP WITH LUXLOGIX</p>
-              <h2 className="text-2xl sm:text-3xl font-bold [text-wrap:balance]">
+      <section className="bg-gradient-to-br from-[#0F1F3D] to-[#1A3260] text-white py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div className="max-w-2xl space-y-2.5">
+              <p className="text-[12px] font-medium text-[#4ADE80]">Why Ship With LuxLogix</p>
+              <h2 className="text-[25px] sm:text-[28px] lg:text-[36px] font-semibold tracking-[-0.02em] leading-[1.2] [text-wrap:balance]">
                 Built for Clarity, Safety &amp; Reliable Transit Across India
               </h2>
             </div>
 
             {/* Genuine architectural facts strictly from system configuration */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-left border-t lg:border-t-0 pt-4 lg:pt-0 border-white/15">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-left border-t lg:border-t-0 pt-5 lg:pt-0 border-white/15">
               <div>
-                <p className="text-2xl font-bold font-mono tabular-nums text-[#4ADE80]">{VEHICLE_CATEGORIES.length}</p>
-                <p className="text-xs text-slate-300">Vehicle Categories</p>
+                <p className="font-heading text-[26px] sm:text-[32px] font-bold tabular-nums tracking-[-0.02em] text-[#4ADE80]">{VEHICLE_CATEGORIES.length}</p>
+                <p className="text-[12px] font-medium text-slate-300 mt-1">Vehicle Categories</p>
               </div>
               <div>
-                <p className="text-2xl font-bold font-mono tabular-nums text-white">{INDIAN_STATES_AND_UTS.length}</p>
-                <p className="text-xs text-slate-300">States &amp; UTs Served</p>
+                <p className="font-heading text-[26px] sm:text-[32px] font-bold tabular-nums tracking-[-0.02em] text-white">{INDIAN_STATES_AND_UTS.length}</p>
+                <p className="text-[12px] font-medium text-slate-300 mt-1">States &amp; UTs Served</p>
               </div>
               <div>
-                <p className="text-2xl font-bold font-mono tabular-nums text-white">{SHIPMENT_STATUS_STAGES.length}</p>
-                <p className="text-xs text-slate-300">Tracking Checkpoints</p>
+                <p className="font-heading text-[26px] sm:text-[32px] font-bold tabular-nums tracking-[-0.02em] text-white">{SHIPMENT_STATUS_STAGES.length}</p>
+                <p className="text-[12px] font-medium text-slate-300 mt-1">Tracking Checkpoints</p>
               </div>
               <div>
-                <p className="text-2xl font-bold font-mono tabular-nums text-emerald-400">24/7</p>
-                <p className="text-xs text-slate-300">Dispatch Desk</p>
+                <p className="font-heading text-[26px] sm:text-[32px] font-bold tabular-nums tracking-[-0.02em] text-[#4ADE80]">24/7</p>
+                <p className="text-[12px] font-medium text-slate-300 mt-1">Dispatch Desk</p>
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               {
                 icon: ShieldCheck,
@@ -226,11 +226,11 @@ export default function HomePage() {
               return (
                 <div
                   key={item.title}
-                  className="bg-white/5 border border-white/15 rounded-2xl p-5 space-y-2.5 hover:bg-white/10 hover:border-white/25 transition-colors"
+                  className="bg-white/5 border border-white/15 rounded-2xl p-6 space-y-3 hover:bg-white/10 hover:border-white/25 transition-colors"
                 >
                   <Icon className="w-5 h-5 text-[#4ADE80]" />
-                  <h3 className="text-base font-bold text-white">{item.title}</h3>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{item.desc}</p>
+                  <h3 className="text-[18px] sm:text-[19px] font-semibold tracking-[-0.015em] leading-[1.3] text-white">{item.title}</h3>
+                  <p className="text-[15px] font-normal text-slate-300 leading-[1.6]">{item.desc}</p>
                 </div>
               );
             })}
@@ -239,45 +239,45 @@ export default function HomePage() {
       </section>
 
       {/* 4. CORE LOGISTICS SERVICES + HUB PHOTOGRAPHY */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="max-w-2xl">
-            <p className="text-xs font-mono text-[#017A2B]">TRANSPORT SOLUTIONS</p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F1F3D] mt-1">
+          <div className="max-w-2xl space-y-2">
+            <p className="text-[12px] font-medium text-[#017A2B]">Transport Solutions</p>
+            <h2 className="text-[25px] sm:text-[28px] lg:text-[36px] font-semibold tracking-[-0.02em] leading-[1.2] text-[#0F1F3D]">
               Logistics Services Tailored for Every Load
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 mt-1.5">
+            <p className="text-[15px] sm:text-[16px] font-normal text-slate-600 leading-[1.6]">
               From single urgent parcels to 25-ton heavy commercial machinery across India.
             </p>
           </div>
           <Link
             href="/services"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#017A2B] hover:underline whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-[14px] sm:text-[15px] font-semibold text-[#017A2B] hover:text-[#053317] hover:underline whitespace-nowrap"
           >
             Explore All {LOGISTICS_SERVICES.length} Services <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {featuredServices.map((svc, idx) => (
             <Link
               key={svc.slug}
               href={`/services/${svc.slug}`}
-              className="group border border-slate-200 rounded-2xl p-6 hover:border-[#01A039] transition-colors bg-white flex flex-col justify-between"
+              className="group border border-slate-200 rounded-2xl p-6 sm:p-7 hover:border-[#01A039] transition-colors bg-white flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-2">
-                  <span className="font-mono">{String(idx + 1).padStart(2, '0')} · {svc.category}</span>
+                <div className="flex items-center justify-between gap-2 text-[12px] font-medium text-slate-500 mb-3">
+                  <span className="text-[#017A2B] font-medium tabular-nums">{String(idx + 1).padStart(2, '0')} · {svc.category}</span>
                   <span>{svc.transitSla}</span>
                 </div>
-                <h3 className="text-lg font-bold text-[#0F1F3D] group-hover:text-[#017A2B] transition-colors">
+                <h3 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] leading-[1.3] text-[#0F1F3D] group-hover:text-[#017A2B] transition-colors">
                   {svc.title}
                 </h3>
-                <p className="text-sm text-slate-600 mt-2 leading-relaxed">{svc.summary}</p>
+                <p className="text-[15px] font-normal text-slate-600 mt-2.5 leading-[1.6]">{svc.summary}</p>
               </div>
-              <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-medium">
-                <span className="font-mono text-[#0F1F3D]">{svc.startingRateLabel}</span>
-                <span className="text-[#017A2B] inline-flex items-center gap-1">
+              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[13px] sm:text-[14px] font-medium">
+                <span className="font-semibold text-[#0F1F3D] tabular-nums">{svc.startingRateLabel}</span>
+                <span className="text-[#017A2B] font-semibold inline-flex items-center gap-1">
                   Book or Learn More <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -285,8 +285,8 @@ export default function HomePage() {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
-          <div className="relative h-64 rounded-2xl overflow-hidden border border-slate-200">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+          <div className="relative h-64 sm:h-72 rounded-2xl overflow-hidden border border-slate-200">
             <Image
               src={warehouseHubImg}
               alt="LuxLogix regional sorting and warehousing facility"
@@ -294,14 +294,14 @@ export default function HomePage() {
               className="object-cover"
               referrerPolicy="no-referrer"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex items-end p-5">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex items-end p-6">
               <div>
-                <p className="text-sm font-bold text-white">Sorting &amp; Warehousing Hubs</p>
-                <p className="text-xs text-slate-200 mt-0.5">Cross-docking and barcode scanning across major Indian corridors</p>
+                <p className="font-heading text-[18px] sm:text-[19px] font-semibold text-white tracking-[-0.015em]">Sorting &amp; Warehousing Hubs</p>
+                <p className="text-[14px] font-normal text-slate-200 mt-1 leading-[1.55]">Cross-docking and barcode scanning across major Indian corridors</p>
               </div>
             </div>
           </div>
-          <div className="relative h-64 rounded-2xl overflow-hidden border border-slate-200">
+          <div className="relative h-64 sm:h-72 rounded-2xl overflow-hidden border border-slate-200">
             <Image
               src={deliveryVanImg}
               alt="LuxLogix last-mile parcel and commercial delivery fleet"
@@ -309,10 +309,10 @@ export default function HomePage() {
               className="object-cover"
               referrerPolicy="no-referrer"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0F1F3D]/85 via-[#0F1F3D]/20 to-transparent flex items-end p-5">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0F1F3D]/85 via-[#0F1F3D]/20 to-transparent flex items-end p-6">
               <div>
-                <p className="text-sm font-bold text-white">Door-to-Door Last-Mile Delivery</p>
-                <p className="text-xs text-slate-200 mt-0.5">Verified drivers with UPI, Card, and Cash on Delivery collection</p>
+                <p className="font-heading text-[18px] sm:text-[19px] font-semibold text-white tracking-[-0.015em]">Door-to-Door Last-Mile Delivery</p>
+                <p className="text-[14px] font-normal text-slate-200 mt-1 leading-[1.55]">Verified drivers with UPI, Card, and Cash on Delivery collection</p>
               </div>
             </div>
           </div>
@@ -320,27 +320,27 @@ export default function HomePage() {
       </section>
 
       {/* 5. BECOME A DRIVER & BUSINESS PARTNERSHIPS */}
-      <section className="bg-slate-50 border-y border-slate-200 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section className="bg-slate-50 border-y border-slate-200 py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="bg-gradient-to-r from-[#0F1F3D] to-[#1A3260] text-white rounded-2xl p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <p className="text-xs font-mono text-[#4ADE80]">FOR TRUCK OWNERS &amp; DRIVERS</p>
-              <h2 className="text-2xl sm:text-3xl font-bold">Drive &amp; Earn with LuxLogix Across India</h2>
-              <p className="text-sm text-slate-300 leading-relaxed">
+            <div className="space-y-2.5 max-w-2xl">
+              <p className="text-[12px] font-medium text-[#4ADE80]">For Truck Owners &amp; Drivers</p>
+              <h2 className="text-[25px] sm:text-[28px] lg:text-[34px] font-semibold tracking-[-0.02em] leading-[1.2]">Drive &amp; Earn with LuxLogix Across India</h2>
+              <p className="text-[15px] sm:text-[16px] font-normal text-slate-200 leading-[1.65]">
                 Register your Two-Wheeler, Tata Ace, Pickup, or Container Truck online. Accept verified cargo jobs and track completed delivery payouts directly in your Driver Panel.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 href="/become-driver"
-                className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] text-sm font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-5 py-3.5 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors whitespace-nowrap"
               >
                 <UserPlus className="w-4 h-4" />
                 Become a Driver
               </Link>
               <Link
                 href="/driver/login"
-                className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] text-sm font-semibold text-white border border-white/25 hover:bg-white/10 rounded-xl transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-5 py-3.5 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white border border-white/25 hover:bg-white/10 rounded-xl transition-colors whitespace-nowrap"
               >
                 Driver Sign In
               </Link>
@@ -349,9 +349,9 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 space-y-3">
-              <p className="text-xs font-mono text-[#017A2B]">ENTERPRISE &amp; HUB PARTNERS</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0F1F3D]">Business Partnerships</h2>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="text-[12px] font-medium text-[#017A2B]">Enterprise &amp; Hub Partners</p>
+              <h2 className="text-[25px] sm:text-[28px] lg:text-[34px] font-semibold tracking-[-0.02em] leading-[1.2] text-[#0F1F3D]">Business Partnerships</h2>
+              <p className="text-[15px] sm:text-[16px] font-normal text-slate-600 leading-[1.65]">
                 Need regular B2B freight contracts, multi-truck fleet attachment, or regional sorting hub partnerships? Submit your details and our commercial team will connect.
               </p>
             </div>
@@ -363,59 +363,59 @@ export default function HomePage() {
       </section>
 
       {/* 6. FAQ & 24/7 CONTACT DESK */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-6 space-y-5">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0F1F3D]">Frequently Asked Questions</h2>
-              <p className="text-sm text-slate-600 mt-1">
+            <div className="space-y-1.5">
+              <h2 className="text-[25px] sm:text-[28px] lg:text-[34px] font-semibold tracking-[-0.02em] leading-[1.2] text-[#0F1F3D]">Frequently Asked Questions</h2>
+              <p className="text-[15px] sm:text-[16px] font-normal text-slate-600 leading-[1.6]">
                 Quick answers on transparent pricing, step-by-step booking, and tracking.
               </p>
             </div>
             <FaqAccordion />
-            <Link href="/faq" className="text-sm font-semibold text-[#017A2B] hover:underline inline-flex items-center gap-1">
+            <Link href="/faq" className="text-[14px] sm:text-[15px] font-semibold text-[#017A2B] hover:text-[#053317] hover:underline inline-flex items-center gap-1.5">
               Read All FAQs <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
           <div className="lg:col-span-6 space-y-5">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0F1F3D]">24/7 Customer Support Desk</h2>
-              <p className="text-sm text-slate-600 mt-1">
+            <div className="space-y-1.5">
+              <h2 className="text-[25px] sm:text-[28px] lg:text-[34px] font-semibold tracking-[-0.02em] leading-[1.2] text-[#0F1F3D]">24/7 Customer Support Desk</h2>
+              <p className="text-[15px] sm:text-[16px] font-normal text-slate-600 leading-[1.6]">
                 Need assistance with a booking or active shipment? Reach us anytime.
               </p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[13px]">
               <a
                 href={BRAND.phoneHref}
-                className="flex items-center gap-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#B6E2C5] transition-colors"
+                className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#B6E2C5] transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#01A039]" />
+                <Phone className="w-4 h-4 text-[#01A039] shrink-0" />
                 <div>
                   <p className="font-semibold text-[#0F1F3D]">Call 24/7</p>
-                  <p className="font-mono text-slate-600 tabular-nums">{BRAND.phone}</p>
+                  <p className="text-slate-600 font-medium tabular-nums mt-0.5">{BRAND.phone}</p>
                 </div>
               </a>
               <a
                 href={BRAND.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-300 transition-colors"
+                className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-300 transition-colors"
               >
-                <MessageCircle className="w-4 h-4 text-emerald-600" />
+                <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
                 <div>
                   <p className="font-semibold text-[#0F1F3D]">WhatsApp</p>
-                  <p className="text-slate-600">Instant Chat</p>
+                  <p className="text-slate-600 mt-0.5">Instant Chat</p>
                 </div>
               </a>
               <a
                 href={`mailto:${BRAND.email}`}
-                className="flex items-center gap-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 transition-colors"
+                className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 transition-colors"
               >
-                <Mail className="w-4 h-4 text-[#0F1F3D]" />
-                <div>
+                <Mail className="w-4 h-4 text-[#0F1F3D] shrink-0" />
+                <div className="min-w-0">
                   <p className="font-semibold text-[#0F1F3D]">Email</p>
-                  <p className="text-slate-600 truncate">{BRAND.email}</p>
+                  <p className="text-slate-600 truncate mt-0.5">{BRAND.email}</p>
                 </div>
               </a>
             </div>
