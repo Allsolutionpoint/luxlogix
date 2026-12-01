@@ -3,11 +3,11 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
   CheckCircle2,
   ChevronDown,
-  ChevronUp,
   Loader2,
   MapPin,
   PackageSearch,
@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { BRAND, INDIAN_STATES_AND_UTS } from '@/src/lib/constants.ts';
 import { useToast } from '@/src/components/ToastProvider.tsx';
+import { CustomSelect } from '@/src/components/CustomSelect.tsx';
 
 interface ServiceAreaMatch {
   pincode: string;
@@ -76,7 +77,7 @@ export function HeroTrackCard() {
         />
         <button
           type="submit"
-          className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl transition-colors"
+          className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl shadow-xs hover:shadow-md active:scale-[0.98] transition-all duration-150"
         >
           Track Order
           <ArrowRight className="w-4 h-4" />
@@ -178,7 +179,7 @@ export function PincodeQuickChecker() {
           <button
             type="submit"
             disabled={loading || pickupPin.length !== 6 || deliveryPin.length !== 6}
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl bg-[#01A039] hover:bg-[#01822E] disabled:opacity-50 text-white text-[14px] sm:text-[15px] font-semibold transition-colors whitespace-nowrap"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl bg-[#01A039] hover:bg-[#01822E] disabled:opacity-50 text-white text-[14px] sm:text-[15px] font-semibold shadow-xs hover:shadow-md active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
             Check Availability
@@ -253,7 +254,7 @@ export function PincodeQuickChecker() {
                 {pickupResult.area.city} ({pickupResult.area.pincode}) → {deliveryResult.area.city} ({deliveryResult.area.pincode})
               </div>
               <Link
-                href={`/book?pickupCity=${encodeURIComponent(pickupResult.area.city)}&pickupState=${encodeURIComponent(pickupResult.area.state)}&pickupPincode=${pickupResult.area.pincode}&deliveryCity=${encodeURIComponent(deliveryResult.area.city)}&deliveryState=${encodeURIComponent(deliveryResult.area.state)}&deliveryPincode=${deliveryResult.area.pincode}`}
+                href={`/book?pickupCity=${encodeURIComponent(pickupResult.area.city)}&pickupState=${encodeURIComponent(pickupResult.area.state)}&pickupPincode=${pickupResult.area.pincode}&deliveryCity=${encodeURIComponent(deliveryResult.area.city)}&deliveryState=${encodeURIComponent(deliveryResult.area.state)}&deliveryPincode=${pickupResult.area.pincode}`}
                 className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-white bg-[#01A039] hover:bg-[#01822E] rounded-lg whitespace-nowrap"
               >
                 Book This Route <ArrowRight className="w-3.5 h-3.5" />
@@ -376,27 +377,23 @@ export function PartnerInquiryForm() {
           placeholder="City"
           className="px-3.5 py-2.5 min-h-[44px] text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
         />
-        <select
+        <CustomSelect
+          ariaLabel="Partner State or UT"
           value={state}
-          onChange={(e) => setState(e.target.value)}
-          className="px-3.5 py-2.5 min-h-[44px] text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-[#01A039]"
-        >
-          {INDIAN_STATES_AND_UTS.map((st) => (
-            <option key={st} value={st}>
-              {st}
-            </option>
-          ))}
-        </select>
-        <select
+          onChange={setState}
+          options={INDIAN_STATES_AND_UTS.map((st) => ({ value: st, label: st }))}
+        />
+        <CustomSelect
+          ariaLabel="Partnership Type"
           value={partnershipType}
-          onChange={(e) => setPartnershipType(e.target.value as typeof partnershipType)}
-          className="px-3.5 py-2.5 min-h-[44px] text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-[#01A039]"
-        >
-          <option value="enterprise_b2b">Enterprise B2B Freight Contract</option>
-          <option value="franchise_hub">Franchise Sorting Hub Partner</option>
-          <option value="fleet_owner">Fleet Owner Attachment (3+ Trucks)</option>
-          <option value="ecommerce_fulfillment">E-commerce Seller Account</option>
-        </select>
+          onChange={(val) => setPartnershipType(val as typeof partnershipType)}
+          options={[
+            { value: 'enterprise_b2b', label: 'Enterprise B2B Freight Contract' },
+            { value: 'franchise_hub', label: 'Franchise Sorting Hub Partner' },
+            { value: 'fleet_owner', label: 'Fleet Owner Attachment (3+ Trucks)' },
+            { value: 'ecommerce_fulfillment', label: 'E-commerce Seller Account' },
+          ]}
+        />
         <input
           type="text"
           required
@@ -420,7 +417,7 @@ export function PartnerInquiryForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] text-sm font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl transition-colors"
+        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] text-sm font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] disabled:opacity-50 rounded-xl shadow-xs hover:shadow-md active:scale-[0.98] transition-all duration-150"
       >
         {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
         Submit Partnership Application
@@ -464,16 +461,31 @@ export function FaqAccordion() {
               type="button"
               onClick={() => setOpenIdx(isOpen ? null : idx)}
               aria-expanded={isOpen}
-              className="w-full px-5 py-4.5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors"
+              className="w-full px-5 py-4.5 text-left flex items-center justify-between gap-4 hover:bg-[#F1FAF4]/60 transition-colors"
             >
-              <span className="text-[15px] font-semibold tracking-[-0.005em] text-[#0F1F3D] leading-snug">{item.q}</span>
-              {isOpen ? (
-                <ChevronUp className="w-4 h-4 text-[#01A039] shrink-0" />
-              ) : (
-                <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
-              )}
+              <span className={`text-[15px] font-semibold tracking-[-0.005em] leading-snug transition-colors ${isOpen ? 'text-[#053317]' : 'text-[#0F1F3D]'}`}>
+                {item.q}
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                  isOpen ? 'rotate-180 text-[#01A039]' : 'text-slate-400'
+                }`}
+              />
             </button>
-            {isOpen && <div className="px-5 pb-5 text-[15px] font-normal text-slate-600 leading-[1.65]">{item.a}</div>}
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  key="faq-body"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="px-5 pb-5 text-[15px] font-normal text-slate-600 leading-[1.65]">{item.a}</div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         );
       })}
@@ -589,7 +601,7 @@ export function HomeContactForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
+        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] disabled:opacity-50 rounded-xl shadow-xs hover:shadow-md active:scale-[0.98] transition-all duration-150"
       >
         {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
         Send Support Inquiry

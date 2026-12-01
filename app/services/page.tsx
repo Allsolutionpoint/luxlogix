@@ -35,10 +35,10 @@ export default function ServicesPage() {
                 key={cat}
                 type="button"
                 onClick={() => setFilter(cat)}
-                className={`px-3.5 py-2 text-[14px] font-semibold rounded-lg transition-colors whitespace-nowrap ${
+                className={`px-3.5 py-2 text-[14px] font-semibold rounded-lg active:scale-[0.98] transition-all duration-150 whitespace-nowrap ${
                   filter === cat
-                    ? 'bg-[#0F1F3D] text-white shadow-sm'
-                    : 'text-slate-600 hover:text-[#0F1F3D]'
+                    ? 'bg-[#01A039] text-white shadow-sm'
+                    : 'text-slate-600 hover:text-[#053317] hover:bg-[#F1FAF4]'
                 }`}
               >
                 {cat}
@@ -51,7 +51,7 @@ export default function ServicesPage() {
           {filtered.map((svc, idx) => (
             <div
               key={svc.slug}
-              className="border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between bg-white hover:border-[#01A039] transition-colors shadow-sm"
+              className="border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between bg-white hover:border-[#01A039] hover:shadow-md transition-all duration-150 shadow-sm"
             >
               <div>
                 <div className="flex items-center justify-between text-[12px] font-medium text-slate-500 mb-3">
@@ -82,7 +82,7 @@ export default function ServicesPage() {
                   </Link>
                   <Link
                     href={`/book?service=${svc.slug}`}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[14px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-lg transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[14px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl shadow-xs hover:shadow-md active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
                   >
                     Book Now <ArrowRight className="w-3.5 h-3.5" />
                   </Link>

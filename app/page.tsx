@@ -16,9 +16,6 @@ import {
   UserCheck,
   UserPlus,
 } from 'lucide-react';
-import heroHighwayImg from '@/src/assets/images/hero_freight_highway_1795870104690.jpg';
-import warehouseHubImg from '@/src/assets/images/warehouse_fulfillment_hub_1795870104641.jpg';
-import deliveryVanImg from '@/src/assets/images/last_mile_delivery_van_1795870105403.jpg';
 import {
   BRAND,
   INDIAN_STATES_AND_UTS,
@@ -61,14 +58,14 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <Link
                   href="/book?mode=truck"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
                 >
                   Book a Truck
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/pricing"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] text-[14px] sm:text-[15px] font-semibold text-[#0F1F3D] bg-white border border-slate-300 hover:border-[#01A039] hover:text-[#053317] rounded-xl transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] text-[14px] sm:text-[15px] font-semibold text-[#0F1F3D] bg-white border border-slate-300 hover:border-[#01A039] hover:bg-[#F1FAF4]/50 hover:text-[#053317] rounded-xl active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
                 >
                   Calculate Freight Price
                 </Link>
@@ -78,8 +75,8 @@ export default function HomePage() {
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="sm:col-span-2 relative h-60 sm:h-72 rounded-2xl overflow-hidden border border-slate-200 bg-[#0F1F3D]">
                 <Image
-                  src={heroHighwayImg}
-                  alt="LuxLogix heavy transport truck operating across Indian highways"
+                  src="/assets/aistudio/LuxLogix_Truck_on_the_Expressway_d1118baa.png"
+                  alt="LuxLogix heavy transport truck operating across Indian expressways"
                   fill
                   className="object-cover"
                   referrerPolicy="no-referrer"
@@ -93,8 +90,8 @@ export default function HomePage() {
               </div>
               <div className="relative h-44 sm:h-72 rounded-2xl overflow-hidden border border-slate-200 bg-white">
                 <Image
-                  src="/assets/aistudio/WhatsApp_Image_2026-11-28_at_4.34.07_PM_a3527a6e.jpeg"
-                  alt="LuxLogix Loads For All India Official Fleet Signage"
+                  src="/assets/aistudio/LuxLogix_Truck_on_the_Expressway__1__975c5df9.png"
+                  alt="LuxLogix container fleet truck on expressway"
                   fill
                   className="object-cover"
                   referrerPolicy="no-referrer"
@@ -105,7 +102,7 @@ export default function HomePage() {
 
           {/* Three Large Action Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:border-[#01A039] transition-colors">
+            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:border-[#01A039] hover:shadow-md transition-all duration-150">
               <div className="space-y-3.5">
                 <div className="w-11 h-11 rounded-xl bg-[#F1FAF4] text-[#01A039] border border-[#CBEAD6] flex items-center justify-center">
                   <Truck className="w-5 h-5" />
@@ -119,14 +116,14 @@ export default function HomePage() {
               </div>
               <Link
                 href="/book?mode=truck"
-                className="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
+                className="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl shadow-xs hover:shadow-md active:scale-[0.98] transition-all duration-150"
               >
                 Book a Truck
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:border-[#0F1F3D] transition-colors">
+            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:border-[#0F1F3D] hover:shadow-md transition-all duration-150">
               <div className="space-y-3.5">
                 <div className="w-11 h-11 rounded-xl bg-slate-100 text-[#0F1F3D] border border-slate-200 flex items-center justify-center">
                   <Package className="w-5 h-5" />
@@ -140,7 +137,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/book?mode=load"
-                className="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl transition-colors"
+                className="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl shadow-xs hover:shadow-md active:scale-[0.98] transition-all duration-150"
               >
                 Post Your Load
                 <ArrowRight className="w-4 h-4" />
@@ -162,8 +159,8 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="max-w-2xl space-y-2.5">
-              <p className="text-[12px] font-medium text-[#4ADE80]">Why Ship With LuxLogix</p>
-              <h2 className="text-[25px] sm:text-[28px] lg:text-[36px] font-semibold tracking-[-0.02em] leading-[1.2] [text-wrap:balance]">
+              <p className="text-[12px] font-semibold text-[#4ADE80]">Why Ship With LuxLogix</p>
+              <h2 className="text-[25px] sm:text-[28px] lg:text-[36px] font-semibold tracking-[-0.02em] leading-[1.2] text-white [text-wrap:balance]">
                 Built for Clarity, Safety &amp; Reliable Transit Across India
               </h2>
             </div>
@@ -288,7 +285,7 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
           <div className="relative h-64 sm:h-72 rounded-2xl overflow-hidden border border-slate-200">
             <Image
-              src={warehouseHubImg}
+              src="/assets/aistudio/LuxLogix_Warehouse_Sorting_Hub_38009d6e.png"
               alt="LuxLogix regional sorting and warehousing facility"
               fill
               className="object-cover"
@@ -303,8 +300,8 @@ export default function HomePage() {
           </div>
           <div className="relative h-64 sm:h-72 rounded-2xl overflow-hidden border border-slate-200">
             <Image
-              src={deliveryVanImg}
-              alt="LuxLogix last-mile parcel and commercial delivery fleet"
+              src="/assets/aistudio/LuxLogix_Warehouse_Loading_Team_02c67609.png"
+              alt="LuxLogix warehouse loading team and last-mile delivery van"
               fill
               className="object-cover"
               referrerPolicy="no-referrer"
@@ -324,8 +321,8 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="bg-gradient-to-r from-[#0F1F3D] to-[#1A3260] text-white rounded-2xl p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="space-y-2.5 max-w-2xl">
-              <p className="text-[12px] font-medium text-[#4ADE80]">For Truck Owners &amp; Drivers</p>
-              <h2 className="text-[25px] sm:text-[28px] lg:text-[34px] font-semibold tracking-[-0.02em] leading-[1.2]">Drive &amp; Earn with LuxLogix Across India</h2>
+              <p className="text-[12px] font-semibold text-[#4ADE80]">For Truck Owners &amp; Drivers</p>
+              <h2 className="text-[25px] sm:text-[28px] lg:text-[34px] font-semibold tracking-[-0.02em] leading-[1.2] text-white">Drive &amp; Earn with LuxLogix Across India</h2>
               <p className="text-[15px] sm:text-[16px] font-normal text-slate-200 leading-[1.65]">
                 Register your Two-Wheeler, Tata Ace, Pickup, or Container Truck online. Accept verified cargo jobs and track completed delivery payouts directly in your Driver Panel.
               </p>
@@ -333,14 +330,14 @@ export default function HomePage() {
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 href="/become-driver"
-                className="inline-flex items-center gap-2 px-5 py-3.5 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-5 py-3.5 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
               >
                 <UserPlus className="w-4 h-4" />
                 Become a Driver
               </Link>
               <Link
                 href="/driver/login"
-                className="inline-flex items-center gap-2 px-5 py-3.5 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white border border-white/25 hover:bg-white/10 rounded-xl transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-5 py-3.5 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white border border-white/25 hover:bg-white/10 rounded-xl active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
               >
                 Driver Sign In
               </Link>
@@ -379,16 +376,24 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-6 space-y-5">
-            <div className="space-y-1.5">
-              <h2 className="text-[25px] sm:text-[28px] lg:text-[34px] font-semibold tracking-[-0.02em] leading-[1.2] text-[#0F1F3D]">24/7 Customer Support Desk</h2>
-              <p className="text-[15px] sm:text-[16px] font-normal text-slate-600 leading-[1.6]">
-                Need assistance with a booking or active shipment? Reach us anytime.
-              </p>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div className="space-y-1.5">
+                <h2 className="text-[25px] sm:text-[28px] lg:text-[34px] font-semibold tracking-[-0.02em] leading-[1.2] text-[#0F1F3D]">24/7 Customer Support Desk</h2>
+                <p className="text-[15px] sm:text-[16px] font-normal text-slate-600 leading-[1.6]">
+                  Need assistance with a booking or active shipment? Reach us anytime.
+                </p>
+              </div>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#017A2B] hover:text-[#053317] hover:underline whitespace-nowrap"
+              >
+                Support Center <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[13px]">
               <a
                 href={BRAND.phoneHref}
-                className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#B6E2C5] transition-colors"
+                className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#01A039] hover:bg-[#F1FAF4]/50 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-150"
               >
                 <Phone className="w-4 h-4 text-[#01A039] shrink-0" />
                 <div>
@@ -400,9 +405,9 @@ export default function HomePage() {
                 href={BRAND.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-300 transition-colors"
+                className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#01A039] hover:bg-[#F1FAF4]/50 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-150"
               >
-                <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+                <MessageCircle className="w-4 h-4 text-[#01A039] shrink-0" />
                 <div>
                   <p className="font-semibold text-[#0F1F3D]">WhatsApp</p>
                   <p className="text-slate-600 mt-0.5">Instant Chat</p>
@@ -410,7 +415,7 @@ export default function HomePage() {
               </a>
               <a
                 href={`mailto:${BRAND.email}`}
-                className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 transition-colors"
+                className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#01A039] hover:bg-[#F1FAF4]/50 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-150"
               >
                 <Mail className="w-4 h-4 text-[#0F1F3D] shrink-0" />
                 <div className="min-w-0">

@@ -280,7 +280,7 @@ export default function DriverDashboardPage() {
                 type="button"
                 onClick={toggleGpsConsent}
                 className={`text-[12px] font-semibold px-2.5 py-1 rounded-md ${
-                  driver.gpsConsent ? 'bg-emerald-600 text-white' : 'bg-slate-100 border border-slate-200 text-slate-700'
+                  driver.gpsConsent ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'
                 }`}
               >
                 {driver.gpsConsent ? 'Consent ON' : 'Consent OFF'}

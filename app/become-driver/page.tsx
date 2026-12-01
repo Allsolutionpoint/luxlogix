@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { CheckCircle2, FileText, Loader2, ShieldCheck, Truck } from 'lucide-react';
 import { useAuth } from '@/src/components/AuthProvider.tsx';
 import { INDIAN_STATES_AND_UTS, VEHICLE_CATEGORIES } from '@/src/lib/constants.ts';
+import { CustomSelect } from '@/src/components/CustomSelect.tsx';
 
 export default function BecomeDriverPage() {
   const router = useRouter();
@@ -126,10 +127,13 @@ export default function BecomeDriverPage() {
               </div>
               <input type="text" required value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Residential Street Address" className="w-full px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-lg focus:outline-none focus:border-[#01A039]" />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <input type="text" required value={city} onChange={(e) => setCity(e.target.value)} placeholder="Base City" className="px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-lg focus:outline-none focus:border-[#01A039]" />
-                <select value={state} onChange={(e) => setState(e.target.value)} className="px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-[#01A039]">
-                  {INDIAN_STATES_AND_UTS.map((s) => <option key={s} value={s}>{s}</option>)}
-                </select>
+                <input type="text" required value={city} onChange={(e) => setCity(e.target.value)} placeholder="Base City" className="px-3.5 py-2.5 min-h-[44px] text-[15px] font-normal border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]" />
+                <CustomSelect
+                  ariaLabel="Driver Base State or UT"
+                  value={state}
+                  onChange={setState}
+                  options={INDIAN_STATES_AND_UTS.map((s) => ({ value: s, label: s }))}
+                />
               </div>
             </div>
 
@@ -139,10 +143,13 @@ export default function BecomeDriverPage() {
                 2. Licence, Vehicle &amp; KYC Details
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <input type="text" required value={licenceNumber} onChange={(e) => setLicenceNumber(e.target.value.toUpperCase())} placeholder="Driving Licence Number (e.g. MH1220200012345)" className="px-3.5 py-2.5 text-[15px] font-normal tabular-nums border border-slate-300 rounded-lg focus:outline-none focus:border-[#01A039]" />
-                <select value={vehicleType} onChange={(e) => setVehicleType(e.target.value)} className="px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-[#01A039]">
-                  {VEHICLE_CATEGORIES.map((v) => <option key={v.category} value={v.category}>{v.category}</option>)}
-                </select>
+                <input type="text" required value={licenceNumber} onChange={(e) => setLicenceNumber(e.target.value.toUpperCase())} placeholder="Driving Licence Number (e.g. MH1220200012345)" className="px-3.5 py-2.5 min-h-[44px] text-[15px] font-normal tabular-nums border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]" />
+                <CustomSelect
+                  ariaLabel="Driver Vehicle Category"
+                  value={vehicleType}
+                  onChange={setVehicleType}
+                  options={VEHICLE_CATEGORIES.map((v) => ({ value: v.category, label: v.category }))}
+                />
                 <input type="text" required value={vehicleRegNumber} onChange={(e) => setVehicleRegNumber(e.target.value.toUpperCase())} placeholder="Vehicle Registration Number (e.g. MH-12-AB-1234)" className="px-3.5 py-2.5 text-[15px] font-normal tabular-nums border border-slate-300 rounded-lg focus:outline-none focus:border-[#01A039]" />
                 <input type="text" required value={idDocumentRef} onChange={(e) => setIdDocumentRef(e.target.value.toUpperCase())} placeholder="PAN / Aadhaar Number (masked on storage)" className="px-3.5 py-2.5 text-[15px] font-normal tabular-nums border border-slate-300 rounded-lg focus:outline-none focus:border-[#01A039]" />
               </div>
@@ -186,7 +193,7 @@ export default function BecomeDriverPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] disabled:opacity-50 rounded-xl shadow-xs hover:shadow-md active:scale-[0.98] transition-all duration-150"
             >
               {loading && <Loader2 className="w-4 h-4 animate-spin" />}
               Submit Driver Application for Verification

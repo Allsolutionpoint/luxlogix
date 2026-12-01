@@ -51,14 +51,14 @@ export default async function ServiceDetailPage({
               </div>
               <Link
                 href={`/book?service=${service.slug}`}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl shadow-xs hover:shadow-md active:scale-[0.98] transition-all duration-150"
               >
                 Book {service.shortTitle}
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/pricing"
-                className="w-full inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] text-[14px] font-semibold text-[#0F1F3D] border border-slate-300 bg-white hover:bg-slate-50 rounded-xl transition-colors"
+                className="w-full inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] text-[14px] font-semibold text-[#0F1F3D] border border-slate-300 bg-white hover:border-[#01A039] hover:bg-[#F1FAF4]/50 hover:text-[#053317] rounded-xl active:scale-[0.98] transition-all duration-150"
               >
                 Open Full Rate Calculator
               </Link>
@@ -148,7 +148,7 @@ export default async function ServiceDetailPage({
           </div>
           <Link
             href={`/book?service=${service.slug}`}
-            className="inline-flex items-center gap-2 px-5 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-5 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
           >
             Book Now <ArrowRight className="w-4 h-4" />
           </Link>

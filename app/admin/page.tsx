@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/src/components/AuthProvider.tsx';
 import { INDIAN_STATES_AND_UTS, SHIPMENT_STATUS_STAGES, VEHICLE_CATEGORIES } from '@/src/lib/constants.ts';
+import { CustomSelect } from '@/src/components/CustomSelect.tsx';
 
 type AdminTab =
   | 'orders'
@@ -571,17 +572,18 @@ export default function AdminDashboardPage() {
                     className="pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg"
                   />
                 </div>
-                <select
+                <CustomSelect
+                  size="xs"
+                  ariaLabel="Filter Orders by Status"
+                  className="w-44"
                   value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value)}
-                  className="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"
-                >
-                  <option value="all">All Statuses</option>
-                  {SHIPMENT_STATUS_STAGES.map((st) => (
-                    <option key={st.key} value={st.key}>{st.label}</option>
-                  ))}
-                  <option value="cancelled">Cancelled</option>
-                </select>
+                  onChange={setStatusFilter}
+                  options={[
+                    { value: 'all', label: 'All Statuses' },
+                    ...SHIPMENT_STATUS_STAGES.map((st) => ({ value: st.key, label: st.label })),
+                    { value: 'cancelled', label: 'Cancelled' },
+                  ]}
+                />
                 <input
                   type="date"
                   value={dateFrom}
@@ -629,30 +631,36 @@ export default function AdminDashboardPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
                       {/* Assign Driver + Vehicle */}
                       <div className="flex flex-wrap items-center gap-2">
-                        <select
+                        <CustomSelect
+                          size="xs"
+                          ariaLabel={`Assign driver for ${s.trackingId}`}
+                          className="flex-1 min-w-[180px]"
                           value={assignDriverMap[s.id] ?? (s.assignedDriverId ? String(s.assignedDriverId) : '')}
-                          onChange={(e) => setAssignDriverMap((prev) => ({ ...prev, [s.id]: e.target.value }))}
-                          className="flex-1 min-w-[160px] px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"
-                        >
-                          <option value="">Select Approved Driver</option>
-                          {approvedDrivers.map((d) => (
-                            <option key={d.id} value={d.id}>
-                              {d.fullName} ({d.city} · {d.vehicleType})
-                            </option>
-                          ))}
-                        </select>
-                        <select
+                          onChange={(val) => setAssignDriverMap((prev) => ({ ...prev, [s.id]: val }))}
+                          placeholder="Select Approved Driver"
+                          options={[
+                            { value: '', label: 'Select Approved Driver' },
+                            ...approvedDrivers.map((d) => ({
+                              value: String(d.id),
+                              label: `${d.fullName} (${d.city} · ${d.vehicleType})`,
+                            })),
+                          ]}
+                        />
+                        <CustomSelect
+                          size="xs"
+                          ariaLabel={`Assign vehicle for ${s.trackingId}`}
+                          className="min-w-[160px]"
                           value={assignVehicleMap[s.id] ?? (s.assignedVehicleId ? String(s.assignedVehicleId) : '')}
-                          onChange={(e) => setAssignVehicleMap((prev) => ({ ...prev, [s.id]: e.target.value }))}
-                          className="min-w-[140px] px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"
-                        >
-                          <option value="">Optional Fleet Unit</option>
-                          {vehicles.map((v) => (
-                            <option key={v.id} value={v.id}>
-                              {v.registrationNumber} ({v.category})
-                            </option>
-                          ))}
-                        </select>
+                          onChange={(val) => setAssignVehicleMap((prev) => ({ ...prev, [s.id]: val }))}
+                          placeholder="Optional Fleet Unit"
+                          options={[
+                            { value: '', label: 'Optional Fleet Unit' },
+                            ...vehicles.map((v) => ({
+                              value: String(v.id),
+                              label: `${v.registrationNumber} (${v.category})`,
+                            })),
+                          ]}
+                        />
                         <button
                           type="button"
                           disabled={actionBusy || !(assignDriverMap[s.id] || s.assignedDriverId)}
@@ -667,7 +675,7 @@ export default function AdminDashboardPage() {
                               `Driver assigned to ${s.trackingId}.`
                             )
                           }
-                          className="px-3 py-1.5 text-xs font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-lg disabled:opacity-40"
+                          className="px-3.5 py-2 min-h-[34px] text-xs font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-lg disabled:opacity-40 active:scale-[0.98] transition-all duration-150"
                         >
                           Assign Driver
                         </button>
@@ -675,22 +683,23 @@ export default function AdminDashboardPage() {
 
                       {/* Update Shipment Milestone */}
                       <div className="flex flex-wrap items-center gap-2">
-                        <select
+                        <CustomSelect
+                          size="xs"
+                          ariaLabel={`Update milestone for ${s.trackingId}`}
+                          className="min-w-[160px]"
                           value={statusUpdateMap[s.id] ?? s.status}
-                          onChange={(e) => setStatusUpdateMap((prev) => ({ ...prev, [s.id]: e.target.value }))}
-                          className="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"
-                        >
-                          {SHIPMENT_STATUS_STAGES.map((st) => (
-                            <option key={st.key} value={st.key}>{st.label}</option>
-                          ))}
-                          <option value="cancelled">Cancelled</option>
-                        </select>
+                          onChange={(val) => setStatusUpdateMap((prev) => ({ ...prev, [s.id]: val }))}
+                          options={[
+                            ...SHIPMENT_STATUS_STAGES.map((st) => ({ value: st.key, label: st.label })),
+                            { value: 'cancelled', label: 'Cancelled' },
+                          ]}
+                        />
                         <input
                           type="text"
                           value={statusLocationMap[s.id] ?? ''}
                           onChange={(e) => setStatusLocationMap((prev) => ({ ...prev, [s.id]: e.target.value }))}
                           placeholder="Sorting hub / city"
-                          className="flex-1 min-w-[120px] px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg"
+                          className="flex-1 min-w-[120px] px-2.5 py-1.5 min-h-[34px] text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-[#01A039]"
                         />
                         <button
                           type="button"
@@ -706,7 +715,7 @@ export default function AdminDashboardPage() {
                               `Status updated for ${s.trackingId}.`
                             )
                           }
-                          className="px-3 py-1.5 text-xs font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-lg disabled:opacity-40"
+                          className="px-3.5 py-2 min-h-[34px] text-xs font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-lg disabled:opacity-40 active:scale-[0.98] transition-all duration-150"
                         >
                           Update Status
                         </button>
@@ -741,7 +750,7 @@ export default function AdminDashboardPage() {
                             ? 'text-emerald-700'
                             : d.verificationStatus === 'rejected'
                             ? 'text-red-700'
-                            : 'text-amber-700'
+                            : 'text-slate-600'
                         }`}
                       >
                         {d.verificationStatus}
@@ -811,22 +820,25 @@ export default function AdminDashboardPage() {
                       <td className="py-2.5 pr-3 tabular-nums">{v.capacityKg} kg</td>
                       <td className="py-2.5 pr-3">{v.currentCity}</td>
                       <td className="py-2.5 pr-3">
-                        <select
+                        <CustomSelect
+                          size="xs"
+                          ariaLabel={`Status for ${v.registrationNumber}`}
+                          className="w-36"
                           value={v.status}
                           disabled={actionBusy}
-                          onChange={(e) =>
+                          onChange={(val) =>
                             runAdminPatch(
-                              { action: 'update_vehicle_status', id: v.id, status: e.target.value },
+                              { action: 'update_vehicle_status', id: v.id, status: val },
                               `Vehicle ${v.registrationNumber} status updated.`
                             )
                           }
-                          className="px-2 py-1 text-[12px] border border-slate-300 rounded bg-white"
-                        >
-                          <option value="available">available</option>
-                          <option value="assigned">assigned</option>
-                          <option value="in_transit">in_transit</option>
-                          <option value="maintenance">maintenance</option>
-                        </select>
+                          options={[
+                            { value: 'available', label: 'Available' },
+                            { value: 'assigned', label: 'Assigned' },
+                            { value: 'in_transit', label: 'In Transit' },
+                            { value: 'maintenance', label: 'Maintenance' },
+                          ]}
+                        />
                       </td>
                     </tr>
                   ))}
@@ -852,37 +864,35 @@ export default function AdminDashboardPage() {
                 placeholder="Registration (e.g. DL01AB4590)"
                 className="w-full px-3 py-2 text-[14px] tabular-nums border border-slate-300 rounded-lg"
               />
-              <select
+              <CustomSelect
+                size="sm"
+                ariaLabel="New Fleet Vehicle Category"
                 value={newVehicle.category}
-                onChange={(e) => {
-                  const spec = VEHICLE_CATEGORIES.find((c) => c.category === e.target.value);
+                onChange={(val) => {
+                  const spec = VEHICLE_CATEGORIES.find((c) => c.category === val);
                   setNewVehicle((p) => ({
                     ...p,
-                    category: e.target.value,
+                    category: val,
                     capacityKg: spec?.capacityKg ?? p.capacityKg,
                     volumeCft: spec?.volumeCft ?? p.volumeCft,
                     baseRateInr: spec?.baseFareInr ?? p.baseRateInr,
                     perKmRateInr: spec?.perKmInr ?? p.perKmRateInr,
                   }));
                 }}
-                className="w-full px-3 py-2 text-[14px] border border-slate-300 rounded-lg bg-white"
-              >
-                {VEHICLE_CATEGORIES.map((c) => (
-                  <option key={c.category} value={c.category}>{c.category}</option>
-                ))}
-              </select>
+                options={VEHICLE_CATEGORIES.map((c) => ({ value: c.category, label: c.category }))}
+              />
               <input
                 type="text"
                 required
                 value={newVehicle.currentCity}
                 onChange={(e) => setNewVehicle((p) => ({ ...p, currentCity: e.target.value }))}
                 placeholder="Home Hub City"
-                className="w-full px-3 py-2 text-[14px] border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 text-[14px] border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
               />
               <button
                 type="submit"
                 disabled={actionBusy}
-                className="w-full py-2 text-[14px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#01A039] rounded-lg transition-colors"
+                className="w-full py-2.5 min-h-[42px] text-[14px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#01A039] disabled:opacity-50 rounded-xl active:scale-[0.98] transition-all duration-150"
               >
                 Add Fleet Unit
               </button>
@@ -988,35 +998,34 @@ export default function AdminDashboardPage() {
                 placeholder="City"
                 className="w-full px-3 py-2 text-[14px] border border-slate-300 rounded-lg"
               />
-              <select
+              <CustomSelect
+                size="sm"
+                ariaLabel="Service Area State or UT"
                 value={newPin.state}
-                onChange={(e) => setNewPin((p) => ({ ...p, state: e.target.value }))}
-                className="w-full px-3 py-2 text-[14px] border border-slate-300 rounded-lg bg-white"
-              >
-                {INDIAN_STATES_AND_UTS.map((st) => (
-                  <option key={st} value={st}>{st}</option>
-                ))}
-              </select>
-              <select
+                onChange={(val) => setNewPin((p) => ({ ...p, state: val }))}
+                options={INDIAN_STATES_AND_UTS.map((st) => ({ value: st, label: st }))}
+              />
+              <CustomSelect
+                size="sm"
+                ariaLabel="Service Area Zone"
                 value={newPin.zone}
-                onChange={(e) => setNewPin((p) => ({ ...p, zone: e.target.value }))}
-                className="w-full px-3 py-2 text-[14px] border border-slate-300 rounded-lg bg-white"
-              >
-                {['North', 'West', 'South', 'East', 'Central', 'North-East'].map((z) => (
-                  <option key={z} value={z}>{z}</option>
-                ))}
-              </select>
+                onChange={(val) => setNewPin((p) => ({ ...p, zone: val }))}
+                options={['North', 'West', 'South', 'East', 'Central', 'North-East'].map((z) => ({
+                  value: z,
+                  label: z,
+                }))}
+              />
               <input
                 type="text"
                 value={newPin.hubName}
                 onChange={(e) => setNewPin((p) => ({ ...p, hubName: e.target.value }))}
                 placeholder="Hub Name (e.g. Okhla Central Hub)"
-                className="w-full px-3 py-2 text-[14px] border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 text-[14px] border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
               />
               <button
                 type="submit"
                 disabled={actionBusy}
-                className="w-full py-2 text-[14px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#01A039] rounded-lg transition-colors"
+                className="w-full py-2.5 min-h-[42px] text-[14px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#01A039] disabled:opacity-50 rounded-xl active:scale-[0.98] transition-all duration-150"
               >
                 Save Service Area
               </button>

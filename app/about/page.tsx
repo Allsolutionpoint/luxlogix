@@ -2,9 +2,6 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Globe2, ShieldCheck, Truck } from 'lucide-react';
-import heroHighwayImg from '@/src/assets/images/hero_freight_highway_1795870104690.jpg';
-import warehouseHubImg from '@/src/assets/images/warehouse_fulfillment_hub_1795870104641.jpg';
-import deliveryVanImg from '@/src/assets/images/last_mile_delivery_van_1795870105403.jpg';
 import { BRAND } from '@/src/lib/constants.ts';
 
 export default function AboutPage() {
@@ -26,13 +23,13 @@ export default function AboutPage() {
             <div className="flex flex-wrap gap-3.5 pt-2">
               <Link
                 href="/book"
-                className="inline-flex items-center gap-2 px-5 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-150"
               >
                 Book a Shipment <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/become-driver"
-                className="inline-flex items-center gap-2 px-5 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-[#0F1F3D] border border-slate-300 hover:border-[#01A039] hover:text-[#053317] rounded-xl transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-[#0F1F3D] border border-slate-300 hover:border-[#01A039] hover:bg-[#F1FAF4]/50 hover:text-[#053317] rounded-xl active:scale-[0.98] transition-all duration-150"
               >
                 Join Our Fleet
               </Link>
@@ -42,8 +39,8 @@ export default function AboutPage() {
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
             <div className="col-span-2 relative h-56 rounded-2xl overflow-hidden border border-slate-200 bg-white">
               <Image
-                src="/assets/aistudio/WhatsApp_Image_2026-11-28_at_4.34.07_PM_a3527a6e.jpeg"
-                alt="LuxLogix Loads For All India Official Fleet Signage"
+                src="/assets/aistudio/LuxLogix_Truck_on_the_Expressway__1__975c5df9.png"
+                alt="LuxLogix branded container truck on Indian expressway"
                 fill
                 className="object-cover"
                 referrerPolicy="no-referrer"
@@ -51,8 +48,8 @@ export default function AboutPage() {
             </div>
             <div className="relative h-44 rounded-xl overflow-hidden border border-slate-200">
               <Image
-                src={warehouseHubImg}
-                alt="LuxLogix sorting and fulfillment hub"
+                src="/assets/aistudio/LuxLogix_Warehouse_Sorting_Hub_38009d6e.png"
+                alt="LuxLogix sorting and warehousing hub"
                 fill
                 className="object-cover"
                 referrerPolicy="no-referrer"
@@ -60,8 +57,8 @@ export default function AboutPage() {
             </div>
             <div className="relative h-44 rounded-xl overflow-hidden border border-slate-200">
               <Image
-                src={deliveryVanImg}
-                alt="LuxLogix urban last-mile delivery fleet"
+                src="/assets/aistudio/LuxLogix_Warehouse_Loading_Team_02c67609.png"
+                alt="LuxLogix warehouse loading team and delivery van"
                 fill
                 className="object-cover"
                 referrerPolicy="no-referrer"
@@ -103,7 +100,7 @@ export default function AboutPage() {
         {/* Highway Operations Strip */}
         <div className="relative h-64 sm:h-72 rounded-2xl overflow-hidden border border-slate-200">
           <Image
-            src={heroHighwayImg}
+            src="/assets/aistudio/LuxLogix_Truck_on_the_Expressway_d1118baa.png"
             alt="LuxLogix interstate highway freight transit"
             fill
             className="object-cover"

@@ -22,6 +22,7 @@ import {
 import { useAuth } from '@/src/components/AuthProvider.tsx';
 import { useToast } from '@/src/components/ToastProvider.tsx';
 import { BRAND, INDIAN_STATES_AND_UTS } from '@/src/lib/constants.ts';
+import { CustomSelect } from '@/src/components/CustomSelect.tsx';
 
 type Tab = 'active' | 'history' | 'invoices' | 'addresses' | 'support' | 'notifications' | 'profile';
 
@@ -604,18 +605,21 @@ export default function CustomerDashboardPage() {
               <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h2 className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.015em] text-[#0F1F3D]">Complete Booking History</h2>
-                  <select
+                  <CustomSelect
+                    size="sm"
+                    ariaLabel="Filter booking history by status"
+                    className="w-48"
                     value={historyFilter}
-                    onChange={(e) => setHistoryFilter(e.target.value)}
-                    className="px-3 py-2 text-[13px] border border-slate-300 rounded-xl bg-white"
-                  >
-                    <option value="all">All Statuses</option>
-                    <option value="order_booked">Order Booked</option>
-                    <option value="pickup_scheduled">Pickup Scheduled</option>
-                    <option value="in_transit">In Transit</option>
-                    <option value="delivered">Delivered</option>
-                    <option value="cancelled">Cancelled</option>
-                  </select>
+                    onChange={setHistoryFilter}
+                    options={[
+                      { value: 'all', label: 'All Statuses' },
+                      { value: 'order_booked', label: 'Order Booked' },
+                      { value: 'pickup_scheduled', label: 'Pickup Scheduled' },
+                      { value: 'in_transit', label: 'In Transit' },
+                      { value: 'delivered', label: 'Delivered' },
+                      { value: 'cancelled', label: 'Cancelled' },
+                    ]}
+                  />
                 </div>
 
                 {filteredHistory.length === 0 ? (
@@ -796,20 +800,15 @@ export default function CustomerDashboardPage() {
                       className="px-3 py-2.5 text-[15px] tabular-nums border border-slate-300 rounded-xl"
                     />
                   </div>
-                  <select
+                  <CustomSelect
+                    ariaLabel="Address State or UT"
                     value={addrState}
-                    onChange={(e) => setAddrState(e.target.value)}
-                    className="w-full px-3 py-2.5 text-[15px] border border-slate-300 rounded-xl bg-white"
-                  >
-                    {INDIAN_STATES_AND_UTS.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={setAddrState}
+                    options={INDIAN_STATES_AND_UTS.map((s) => ({ value: s, label: s }))}
+                  />
                   <button
                     type="submit"
-                    className="w-full py-2.5 min-h-[44px] text-[14px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
+                    className="w-full py-2.5 min-h-[44px] text-[14px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl shadow-xs hover:shadow-md active:scale-[0.98] transition-all duration-150"
                   >
                     Save Address
                   </button>
@@ -882,7 +881,7 @@ export default function CustomerDashboardPage() {
                   />
                   <button
                     type="submit"
-                    className="w-full py-2.5 min-h-[44px] text-[14px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
+                    className="w-full py-2.5 min-h-[44px] text-[14px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl shadow-xs hover:shadow-md active:scale-[0.98] transition-all duration-150"
                   >
                     Submit Ticket
                   </button>
@@ -1009,7 +1008,7 @@ export default function CustomerDashboardPage() {
                 </div>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 min-h-[44px] text-[14px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl transition-colors"
+                  className="px-5 py-2.5 min-h-[44px] text-[14px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl shadow-xs hover:shadow-md active:scale-[0.98] transition-all duration-150"
                 >
                   Save Profile Changes
                 </button>

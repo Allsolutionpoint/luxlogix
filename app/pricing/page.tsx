@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, Calculator, Loader2, ShieldCheck } from 'lucide-react';
 import { VEHICLE_CATEGORIES } from '@/src/lib/constants.ts';
 import type { QuoteBreakdown } from '@/src/lib/pricing.ts';
+import { CustomSelect } from '@/src/components/CustomSelect.tsx';
 
 interface PricingRule {
   id: number;
@@ -131,29 +132,28 @@ export default function PricingPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-[12px] font-medium text-slate-700 mb-1">Vehicle Category</label>
-                <select
+                <CustomSelect
+                  ariaLabel="Vehicle Category"
                   value={vehicleCategory}
-                  onChange={(e) => setVehicleCategory(e.target.value)}
-                  className="w-full px-3 py-2 text-[15px] font-normal border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-[#01A039]"
-                >
-                  {VEHICLE_CATEGORIES.map((v) => (
-                    <option key={v.category} value={v.category}>
-                      {v.category} (up to {v.capacityKg.toLocaleString('en-IN')} kg)
-                    </option>
-                  ))}
-                </select>
+                  onChange={setVehicleCategory}
+                  options={VEHICLE_CATEGORIES.map((v) => ({
+                    value: v.category,
+                    label: `${v.category} (up to ${v.capacityKg.toLocaleString('en-IN')} kg)`,
+                  }))}
+                />
               </div>
               <div>
                 <label className="block text-[12px] font-medium text-slate-700 mb-1">Delivery Speed</label>
-                <select
+                <CustomSelect
+                  ariaLabel="Delivery Speed"
                   value={deliverySpeed}
-                  onChange={(e) => setDeliverySpeed(e.target.value as 'standard' | 'express' | 'same_day')}
-                  className="w-full px-3 py-2 text-[15px] font-normal border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-[#01A039]"
-                >
-                  <option value="standard">Standard Surface</option>
-                  <option value="express">Express Priority</option>
-                  <option value="same_day">Same-Day Priority (1.65x)</option>
-                </select>
+                  onChange={(val) => setDeliverySpeed(val as 'standard' | 'express' | 'same_day')}
+                  options={[
+                    { value: 'standard', label: 'Standard Surface' },
+                    { value: 'express', label: 'Express Priority' },
+                    { value: 'same_day', label: 'Same-Day Priority (1.65x)' },
+                  ]}
+                />
               </div>
             </div>
 
@@ -192,7 +192,7 @@ export default function PricingPage() {
             <button
               type="submit"
               disabled={calculating}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] disabled:opacity-50 rounded-xl shadow-xs hover:shadow-md active:scale-[0.98] transition-all duration-150"
             >
               {calculating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Calculator className="w-4 h-4" />}
               Calculate Transparent Quote
@@ -237,7 +237,7 @@ export default function PricingPage() {
                 </div>
                 <Link
                   href={`/book?pickupCity=${encodeURIComponent(pickupCity)}&deliveryCity=${encodeURIComponent(deliveryCity)}&vehicleCategory=${encodeURIComponent(vehicleCategory)}&weightKg=${encodeURIComponent(weightKg)}`}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl shadow-xs hover:shadow-md active:scale-[0.98] transition-all duration-150"
                 >
                   Proceed to Book This Load <ArrowRight className="w-4 h-4" />
                 </Link>

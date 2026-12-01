@@ -7,6 +7,7 @@ import { ToastProvider } from '@/src/components/ToastProvider.tsx';
 import { Navbar } from '@/src/components/Navbar.tsx';
 import { Footer } from '@/src/components/Footer.tsx';
 import { FloatingSupportWidget } from '@/src/components/FloatingSupportWidget.tsx';
+import { PageTransition } from '@/src/components/PageTransition.tsx';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -57,7 +58,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <AuthProvider>
             <MapsProvider apiKey={mapsApiKey}>
               <Navbar />
-              <main className="flex-1">{children}</main>
+              <main className="flex-1">
+                <PageTransition>{children}</PageTransition>
+              </main>
               <Footer />
               <FloatingSupportWidget />
             </MapsProvider>

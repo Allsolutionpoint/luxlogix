@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, MapPin, Search, XCircle } from 'lucide-react';
 import { INDIAN_STATES_AND_UTS } from '@/src/lib/constants.ts';
+import { CustomSelect } from '@/src/components/CustomSelect.tsx';
 
 interface ServiceArea {
   id: number;
@@ -96,7 +97,7 @@ export default function NetworkPage() {
               <button
                 type="submit"
                 disabled={checking}
-                className="px-4 py-2.5 min-h-[44px] text-[14px] sm:text-[15px] font-semibold bg-[#01A039] hover:bg-[#01822E] rounded-xl transition-colors"
+                className="px-4 py-2.5 min-h-[44px] text-[14px] sm:text-[15px] font-semibold bg-[#01A039] hover:bg-[#01822E] disabled:opacity-50 rounded-xl active:scale-[0.98] transition-all duration-150"
               >
                 {checking ? '...' : 'Check'}
               </button>
@@ -128,26 +129,28 @@ export default function NetworkPage() {
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <h2 className="text-[23px] sm:text-[28px] lg:text-[34px] font-semibold tracking-[-0.02em] leading-[1.2] text-[#0F1F3D]">Active Sorting Hubs &amp; Serviceable PINs ({filteredAreas.length})</h2>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               <div className="relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search city, PIN, hub..."
-                  className="pl-9 pr-3 py-2 text-[14px] font-normal border border-slate-300 rounded-lg focus:outline-none focus:border-[#01A039]"
+                  className="pl-9 pr-3 py-2 min-h-[40px] text-[14px] font-normal border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
                 />
               </div>
-              <select
+              <CustomSelect
+                size="sm"
+                ariaLabel="Filter by Zone"
+                className="w-44"
                 value={zoneFilter}
-                onChange={(e) => setZoneFilter(e.target.value)}
-                className="px-3 py-2 text-[14px] font-medium border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-[#01A039]"
-              >
-                {['All', 'North', 'West', 'South', 'East', 'Central', 'North-East'].map((z) => (
-                  <option key={z} value={z}>{z} Zone</option>
-                ))}
-              </select>
+                onChange={setZoneFilter}
+                options={['All', 'North', 'West', 'South', 'East', 'Central', 'North-East'].map((z) => ({
+                  value: z,
+                  label: `${z} Zone`,
+                }))}
+              />
             </div>
           </div>
 
@@ -194,7 +197,7 @@ export default function NetworkPage() {
             </div>
             <Link
               href="/book"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl shadow-xs hover:shadow-md active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
             >
               Book Shipment <ArrowRight className="w-4 h-4" />
             </Link>

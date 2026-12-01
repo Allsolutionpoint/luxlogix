@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/src/components/AuthProvider.tsx';
 import { useToast } from '@/src/components/ToastProvider.tsx';
+import { CustomSelect } from '@/src/components/CustomSelect.tsx';
 import {
   INDIAN_STATES_AND_UTS,
   LOGISTICS_SERVICES,
@@ -928,17 +929,12 @@ function BookShipmentContent() {
                           <label className="block text-[12px] font-medium text-slate-700 mb-1">
                             Pickup State / UT *
                           </label>
-                          <select
+                          <CustomSelect
+                            ariaLabel="Pickup State or UT"
                             value={pickupState}
-                            onChange={(e) => setPickupState(e.target.value)}
-                            className="w-full px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-[#01A039]"
-                          >
-                            {INDIAN_STATES_AND_UTS.map((st) => (
-                              <option key={st} value={st}>
-                                {st}
-                              </option>
-                            ))}
-                          </select>
+                            onChange={setPickupState}
+                            options={INDIAN_STATES_AND_UTS.map((st) => ({ value: st, label: st }))}
+                          />
                         </div>
                       </div>
 
@@ -1077,17 +1073,12 @@ function BookShipmentContent() {
                           <label className="block text-[12px] font-medium text-slate-700 mb-1">
                             Delivery State / UT *
                           </label>
-                          <select
+                          <CustomSelect
+                            ariaLabel="Delivery State or UT"
                             value={deliveryState}
-                            onChange={(e) => setDeliveryState(e.target.value)}
-                            className="w-full px-3.5 py-2.5 text-[15px] font-normal border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-[#01A039]"
-                          >
-                            {INDIAN_STATES_AND_UTS.map((st) => (
-                              <option key={st} value={st}>
-                                {st}
-                              </option>
-                            ))}
-                          </select>
+                            onChange={setDeliveryState}
+                            options={INDIAN_STATES_AND_UTS.map((st) => ({ value: st, label: st }))}
+                          />
                         </div>
                       </div>
 
@@ -1706,7 +1697,7 @@ function BookShipmentContent() {
                   <button
                     type="button"
                     onClick={handlePrevStep}
-                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] text-[14px] sm:text-[15px] font-semibold text-[#0F1F3D] border border-slate-300 rounded-xl hover:bg-slate-50"
+                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] text-[14px] sm:text-[15px] font-semibold text-[#0F1F3D] border border-slate-300 rounded-xl hover:border-[#01A039] hover:bg-[#F1FAF4]/60 active:scale-[0.98] transition-all duration-150"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     Back
@@ -1719,7 +1710,7 @@ function BookShipmentContent() {
                   <button
                     type="button"
                     onClick={handleNextStep}
-                    className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#0F1F3D] hover:bg-[#192F57] rounded-xl shadow-xs hover:shadow-md active:scale-[0.98] transition-all duration-150"
                   >
                     Continue
                     <ArrowRight className="w-4 h-4" />
@@ -1729,7 +1720,7 @@ function BookShipmentContent() {
                     type="button"
                     disabled={bookingLoading || quoteLoading}
                     onClick={handleConfirmBooking}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] disabled:opacity-60 rounded-xl transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] disabled:opacity-50 rounded-xl shadow-xs hover:shadow-md active:scale-[0.98] transition-all duration-150"
                   >
                     {bookingLoading ? (
                       <Loader2 className="w-4 h-4 animate-spin" />

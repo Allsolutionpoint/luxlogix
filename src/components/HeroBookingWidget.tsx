@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowRight, Calculator, CheckCircle2, Loader2 } from 'lucide-react';
 import { LOGISTICS_SERVICES, VEHICLE_CATEGORIES } from '@/src/lib/constants.ts';
 import type { QuoteBreakdown } from '@/src/lib/pricing.ts';
+import { CustomSelect } from '@/src/components/CustomSelect.tsx';
 
 export function HeroBookingWidget() {
   const router = useRouter();
@@ -147,31 +148,27 @@ export function HeroBookingWidget() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="block text-[12px] font-medium text-[#0F1F3D] mb-1.5">Shipment Type</label>
-            <select
+            <CustomSelect
+              ariaLabel="Shipment Type"
               value={shipmentType}
-              onChange={(e) => setShipmentType(e.target.value)}
-              className="w-full px-3 py-2 text-[15px] font-normal border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-[#01A039]"
-            >
-              {LOGISTICS_SERVICES.map((svc) => (
-                <option key={svc.slug} value={svc.title}>
-                  {svc.title}
-                </option>
-              ))}
-            </select>
+              onChange={setShipmentType}
+              options={LOGISTICS_SERVICES.map((svc) => ({
+                value: svc.title,
+                label: svc.title,
+              }))}
+            />
           </div>
           <div>
             <label className="block text-[12px] font-medium text-[#0F1F3D] mb-1.5">Vehicle Category</label>
-            <select
+            <CustomSelect
+              ariaLabel="Vehicle Category"
               value={vehicleCategory}
-              onChange={(e) => setVehicleCategory(e.target.value)}
-              className="w-full px-3 py-2 text-[15px] font-normal border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-[#01A039]"
-            >
-              {VEHICLE_CATEGORIES.map((v) => (
-                <option key={v.category} value={v.category}>
-                  {v.category} (up to {v.capacityKg.toLocaleString('en-IN')} kg)
-                </option>
-              ))}
-            </select>
+              onChange={setVehicleCategory}
+              options={VEHICLE_CATEGORIES.map((v) => ({
+                value: v.category,
+                label: `${v.category} (up to ${v.capacityKg.toLocaleString('en-IN')} kg)`,
+              }))}
+            />
           </div>
         </div>
 
@@ -236,15 +233,16 @@ export function HeroBookingWidget() {
           </div>
           <div>
             <label className="block text-[12px] font-medium text-[#0F1F3D] mb-1.5">Delivery Preference</label>
-            <select
+            <CustomSelect
+              ariaLabel="Delivery Preference"
               value={deliveryPreference}
-              onChange={(e) => setDeliveryPreference(e.target.value as 'standard' | 'express' | 'same_day')}
-              className="w-full px-3 py-2 text-[15px] font-normal border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-[#01A039]"
-            >
-              <option value="standard">Standard Surface</option>
-              <option value="express">Express Priority</option>
-              <option value="same_day">Same-Day Metro</option>
-            </select>
+              onChange={(val) => setDeliveryPreference(val as 'standard' | 'express' | 'same_day')}
+              options={[
+                { value: 'standard', label: 'Standard Surface' },
+                { value: 'express', label: 'Express Priority' },
+                { value: 'same_day', label: 'Same-Day Metro' },
+              ]}
+            />
           </div>
           <div>
             <label className="block text-[12px] font-medium text-[#0F1F3D] mb-1.5">Contact Mobile / Email</label>
@@ -253,7 +251,7 @@ export function HeroBookingWidget() {
               value={contactInfo}
               onChange={(e) => setContactInfo(e.target.value)}
               placeholder="Mobile or email"
-              className="w-full px-3 py-2 text-[15px] font-normal border border-slate-300 rounded-lg focus:outline-none focus:border-[#01A039]"
+              className="w-full px-3 py-2.5 min-h-[44px] text-[15px] font-normal border border-slate-300 rounded-xl focus:outline-none focus:border-[#01A039]"
             />
           </div>
         </div>
@@ -268,7 +266,7 @@ export function HeroBookingWidget() {
           <button
             type="submit"
             disabled={loading}
-            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-[14px] sm:text-[15px] font-semibold text-[#0F1F3D] bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-lg transition-colors whitespace-nowrap"
+            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] text-[14px] sm:text-[15px] font-semibold text-[#0F1F3D] bg-slate-100 hover:bg-[#F1FAF4] border border-slate-300 hover:border-[#01A039] disabled:opacity-50 rounded-xl active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Calculator className="w-4 h-4 text-[#01A039]" />}
             Calculate Rate
@@ -276,7 +274,7 @@ export function HeroBookingWidget() {
           <button
             type="button"
             onClick={proceedToFullBooking}
-            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-lg transition-colors whitespace-nowrap"
+            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] text-[14px] sm:text-[15px] font-semibold text-white bg-[#01A039] hover:bg-[#01822E] rounded-xl shadow-xs hover:shadow-md active:scale-[0.98] transition-all duration-150 whitespace-nowrap"
           >
             Book Shipment
             <ArrowRight className="w-4 h-4" />
